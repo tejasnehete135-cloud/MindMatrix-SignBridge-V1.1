@@ -1,0 +1,30 @@
+{
+  "status": "NO MODEL - NOT FOR USE",
+  "vocabulary": [
+    "Hello",
+    "Thank you",
+    "Yes",
+    "No",
+    "Help",
+    "Water",
+    "Food",
+    "Please",
+    "Sorry",
+    "Good"
+  ],
+  "date": "2026-12-18",
+  "training_counts": {},
+  "seed": 42,
+  "input_spec": {
+    "name": "features",
+    "dtype": "float32",
+    "shape": ["batch", 63]
+  },
+  "output_spec": {
+    "name": "logits",
+    "dtype": "float32",
+    "shape": ["batch", 10]
+  },
+  "metrics": null,
+  "note": "No real recordings or trained model are included."
+}

@@ -1,0 +1,96 @@
+/* Shared visual language. Load after page styles and design tokens. */
+:root {
+  --ds-action: #6541c8;
+  --ds-action-hover: #5332ad;
+  --ds-action-text: #ffffff;
+  --ds-accent: #168bff;
+  --ds-control-radius: var(--mm-radius-md);
+  --ds-control-height: 44px;
+  --ds-card-radius: var(--mm-radius-xl);
+  --ds-focus: var(--mm-focus);
+  --ds-gap: var(--mm-space-4);
+}
+
+html[data-theme="light"] {
+  --ds-focus: #5633d8;
+}
+
+body {
+  font-family: var(--mm-font-family);
+  line-height: var(--mm-line-normal);
+}
+
+:where(h1, h2, h3, h4) {
+  font-family: var(--mm-font-heading);
+  line-height: var(--mm-line-tight);
+  text-wrap: balance;
+}
+
+:where(.btn-primary, .btn-secondary, .btn-outline, .btn-ghost,
+       .btn-danger, .btn-back, .chip-btn, .ui-button, .icon-button) {
+  border-radius: var(--ds-control-radius);
+  font-family: var(--mm-font-family);
+  font-weight: var(--mm-font-semibold);
+}
+
+.btn-primary, .ui-button:not(.btn-secondary, .btn-outline, .btn-ghost, .btn-danger) {
+  min-height: var(--ds-control-height);
+  background: var(--ds-action);
+  color: var(--ds-action-text);
+  border: 1px solid transparent;
+}
+
+.btn-primary:hover:not(:disabled), .ui-button:not(.btn-secondary, .btn-outline, .btn-ghost, .btn-danger):hover:not(:disabled) {
+  background: var(--ds-action-hover);
+}
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--ds-focus);
+  outline-offset: 3px;
+}
+
+:where(.card, .ui-card) {
+  border-radius: var(--ds-card-radius);
+}
+
+:where(.field input, .field select, .field textarea, .ui-input) {
+  border-radius: var(--ds-control-radius);
+  color: var(--mm-text);
+  background-color: var(--mm-input-bg);
+  border: 1px solid var(--mm-input-border);
+}
+
+:where(.ui-icon, .ds-icon) {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ds-stack {
+  display: grid;
+  gap: var(--ds-gap);
+}
+
+.ds-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mm-space-2);
+}
+
+.ds-caption {
+  color: var(--mm-text-secondary);
+  font-size: var(--mm-text-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.btn-primary, .ui-button, .ui-card-interactive) {
+    transition: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,37 @@
+.env
+.env.*
+!.env.example
+# Local Python, JavaScript and test artifacts
+**/.venv/
+.venv-*/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.mypy_cache/
+**/node_modules/
+*.py[cod]
+
+# Local reports and build output
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.log
+dist/
+build/
+*.egg-info/
+
+# Local app data and private model artifacts
+data/*.db*
+data/dataset_exports/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/recordings/
+models/*.onnx
+models/**/*.onnx
+
+# Local RTHand TACK corpora and external dataset checkout
+RTHand TACK/ISL custom Data/
+RTHand TACK/ISL custom Data.rar
+RTHand TACK/ISLTranslate-main/

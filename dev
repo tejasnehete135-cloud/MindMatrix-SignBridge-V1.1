@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+cd "$(dirname "$0")"
+if [ ! -x .venv/bin/python ]; then
+    python3.11 -m venv .venv
+fi
+.venv/bin/python -m pip install -r requirements-web.txt
+if [ ! -f .env ]; then
+    cp .env.example .env
+fi
+exec .venv/bin/python -m backend.web --reload

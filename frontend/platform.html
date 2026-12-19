@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Platform Tools | MindMatrix SignBridge</title>
+  
+  <link rel="stylesheet" href="./css/vibrant-theme.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/branding.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <link rel="stylesheet" href="./css/dashboard-polish.css" />
+  <link rel="stylesheet" href="./css/no-motion.css" />
+  <link rel="stylesheet" href="./css/accessibility.css" />
+  <link rel="stylesheet" href="./css/platform.css" />
+  <link rel="stylesheet" href="./css/design-tokens.css">
+  <link rel="stylesheet" href="./css/design-system.css">
+</head>
+<body class="platform-page">
+  <header class="topbar">
+    <div class="top-left">
+      <button type="button" class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <a class="logo" href="#" data-route="dashboard" aria-label="MindMatrix SignBridge dashboard">
+        <img class="logo-mark" src="./assets/signbridge-mark.png" alt="" />
+        <span class="logo-text">
+          <span class="logo-name">MindMatrix <span class="brand-sub">SignBridge</span></span>
+          <small>PLATFORM TOOLS</small>
+        </span>
+      </a>
+    </div>
+    <div class="top-right">
+      <a class="chip-btn" href="./sign-to-text.html" data-route="dashboard">Dashboard</a>
+    </div>
+  </header>
+
+  <aside class="app-sidebar" id="appSidebar" aria-label="Primary navigation">
+    <nav class="app-sidebar-nav">
+      <a class="app-nav-item" href="#" data-route="dashboard"><span class="app-nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a>
+      <a class="app-nav-item" href="./sign-to-text.html#cameraPreview"><span class="app-nav-icon" aria-hidden="true">◎</span><span>Live Recognition</span></a>
+      <button class="app-nav-item" type="button" data-tab="dictionary"><span class="app-nav-icon" aria-hidden="true">字</span><span>ISL Dictionary</span></button>
+      <button class="app-nav-item" type="button" data-tab="practice"><span class="app-nav-icon" aria-hidden="true">▣</span><span>Learning &amp; Practice</span></button>
+      <a class="app-nav-item" href="./sign-to-text.html#communicationTools"><span class="app-nav-icon" aria-hidden="true">≋</span><span>Two-Way Communication</span></a>
+      <button class="app-nav-item" type="button" data-tab="history"><span class="app-nav-icon" aria-hidden="true">◷</span><span>Recognition History</span></button>
+      <a class="app-nav-item" href="./sign-to-text.html#emergencyBtn"><span class="app-nav-icon" aria-hidden="true">!</span><span>Emergency Communication</span></a>
+      <a class="app-nav-item active" href="#" data-route="platform" aria-current="page"><span class="app-nav-icon" aria-hidden="true">✦</span><span>Platform Tools</span></a>
+      <button class="app-nav-item" type="button" data-tab="preferences"><span class="app-nav-icon" aria-hidden="true">⚙</span><span>Settings</span></button>
+    </nav>
+  </aside>
+  <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+  <main class="platform-shell">
+    <aside class="platform-tabs" role="tablist" aria-label="Platform modules">
+      <button type="button" role="tab" aria-selected="true" aria-controls="preferencesPanel" id="preferencesTab" data-tab="preferences" class="active">Preferences</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="dictionaryPanel" id="dictionaryTab" data-tab="dictionary">ISL Dictionary</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="historyPanel" id="historyTab" data-tab="history">Recognition History</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="practicePanel" id="practiceTab" data-tab="practice">Learning &amp; Practice</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="diagnosticsPanel" id="diagnosticsTab" data-tab="diagnostics">Diagnostics &amp; Help</button>
+    </aside>
+
+    <div class="platform-content">
+      <section class="platform-panel" role="tabpanel" aria-labelledby="dictionaryTab" id="dictionaryPanel" data-panel="dictionary" hidden>
+        <div class="platform-heading">
+          <div>
+            <span class="platform-kicker">SEARCHABLE STUDY NOTES</span>
+            <h1>ISL Dictionary &amp; Practice</h1>
+            <p class="platform-note">Search alphabet, number, vocabulary, sentence and school lesson notes.</p>
+          </div>
+          <a class="chip-btn official-dictionary-link" href="https://www.divyangjan.depwd.gov.in/islrtc/" target="_blank" rel="noopener noreferrer">Official ISLRTC dictionary</a>
+        </div>
+        <aside class="reference-disclaimer" role="note">
+          <strong>About these imported notes</strong>
+          <p>These notes come from the supplied signlang.txt and are shown as study material, not verified instruction. ISL varies by region and community. Verify a sign with Deaf ISL users or the official ISLRTC dictionary before relying on it. Text notes cannot power camera recognition.</p>
+        </aside>
+        <div class="dictionary-layout">
+          <section class="platform-card dictionary-browser" aria-labelledby="dictionaryBrowserTitle">
+            <h2 id="dictionaryBrowserTitle">Browse notes</h2>
+            <div class="dictionary-filters">
+              <label for="dictionarySearch">Search notes</label>
+              <input id="dictionarySearch" type="search" autocomplete="off" placeholder="Try “water”, “family”, or “letter A”" />
+              <label for="dictionarySection">Topic</label>
+              <select id="dictionarySection"><option value="">All topics</option></select>
+            </div>
+            <p id="dictionaryStatus" class="platform-note" role="status" aria-live="polite">Loading supplied notes…</p>
+            <p id="reviewedCount" class="platform-note" aria-live="polite">0 notes reviewed on this device.</p>
+            <div id="dictionaryResults" class="dictionary-results"></div>
+          </section>
+          <aside class="platform-card dictionary-practice" aria-labelledby="practiceNoteTitle">
+            <span class="platform-kicker">SELF-STUDY</span>
+            <h2 id="practiceNoteTitle">Practice a note</h2>
+            <p>Recall a sign or fingerspelling from your learning, then reveal the imported note.</p>
+            <strong id="practiceTerm" class="practice-term">Loading…</strong>
+            <p id="practiceNote" class="practice-note" hidden></p>
+            <div class="dictionary-practice-actions">
+              <button class="chip-btn" id="revealPracticeNote" type="button">Reveal note</button>
+              <button class="chip-btn" id="nextPracticeNote" type="button">Next note</button>
+            </div>
+            <p class="platform-note">This is a recall aid. It does not assess or recognize your signing.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="platform-panel active" role="tabpanel" aria-labelledby="preferencesTab" id="preferencesPanel" data-panel="preferences">
+        <div class="platform-heading">
+          <div>
+            <span class="platform-kicker">LOCAL USER SETTINGS</span>
+            <h1>Preferences</h1>
+          </div>
+        </div>
+        <form id="preferencesForm" class="platform-card platform-form">
+          <label class="check-row"><input type="checkbox" id="prefConfidence" /> Show recognition confidence</label>
+          <label class="check-row"><input type="checkbox" id="prefAutoPolish" /> Allow AI sentence polishing</label>
+          <label class="check-row"><input type="checkbox" id="prefHistory" /> Save recognition sessions on this device</label>
+          <label class="check-row"><input type="checkbox" id="prefLargeText" /> Larger text</label>
+          <label class="check-row"><input type="checkbox" id="prefContrast" /> High contrast</label>
+          <label class="check-row"><input type="checkbox" id="prefMotion" /> Reduced motion</label>
+          <label for="prefTheme">Theme</label>
+          <select id="prefTheme">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+          <button class="chip-btn" type="submit">Save preferences</button>
+          <p id="preferencesStatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="platform-panel" role="tabpanel" aria-labelledby="historyTab" id="historyPanel" data-panel="history" hidden>
+        <div class="platform-heading">
+          <div>
+            <span class="platform-kicker">PRIVATE ON-DEVICE HISTORY</span>
+            <h1>Recognition History</h1>
+          </div>
+        </div>
+        <div class="platform-card">
+          <div class="history-actions">
+            <button class="chip-btn" type="button" id="exportHistoryJson">Export JSON</button>
+            <button class="chip-btn" type="button" id="exportHistoryCsv">Export CSV</button>
+            <button class="chip-btn" type="button" id="exportHistoryTxt">Export TXT</button>
+          </div>
+          <p id="historyStatus" class="platform-note" role="status" aria-live="polite"></p>
+          <ol id="historyList" class="history-list">
+            <li class="empty">No saved recognition sessions.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="platform-panel" role="tabpanel" aria-labelledby="practiceTab" id="practicePanel" data-panel="practice" hidden>
+        <div class="platform-heading">
+          <div>
+            <span class="platform-kicker">GUIDED PRACTICE</span>
+            <h1>Learning &amp; Practice</h1>
+          </div>
+        </div>
+        <div class="platform-card">
+          <p class="platform-note">
+            Practice prompts come from local Phase 9 sign categories. The
+            dashboard owns the camera and existing recognizer.
+          </p>
+          <div id="practicePrompts" class="practice-list">
+            <div class="empty">No Phase 9 categories are available.</div>
+          </div>
+          <h2>Recent attempts</h2>
+          <ol id="practiceAttempts" class="history-list">
+            <li class="empty">No practice attempts yet.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="platform-panel" role="tabpanel" aria-labelledby="diagnosticsTab" id="diagnosticsPanel" data-panel="diagnostics" hidden>
+        <div class="platform-heading">
+          <div>
+            <span class="platform-kicker">LOCAL SYSTEM STATUS</span>
+            <h1>Diagnostics &amp; Help</h1>
+          </div>
+        </div>
+        <div class="platform-card">
+          <div id="diagnosticsGrid" class="diagnostics-grid"></div>
+          <details>
+            <summary>Camera help</summary>
+            <p>Camera access is controlled by the Live Recognition dashboard. Use Start Camera, allow the browser camera permission, and close other apps using the webcam if needed.</p>
+          </details>
+          <details>
+            <summary>Model help</summary>
+            <p>No trained model may be available. The app reports model status honestly and will not fabricate recognition results.</p>
+          </details>
+          <form id="feedbackForm" class="platform-form">
+            <label for="feedbackNote">Local feedback note</label>
+            <textarea id="feedbackNote" maxlength="1000" rows="5" placeholder="Write a note for this local installation"></textarea>
+            <button class="chip-btn" type="submit">Save feedback locally</button>
+            <p id="feedbackStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import {
+      getPlatformPreferences,
+      savePlatformPreferences,
+      listRecognitionHistory,
+      deleteRecognitionHistory,
+      exportRecognitionHistory,
+      listPracticePrompts,
+      getPlatformDiagnostics,
+      saveFeedbackNote,
+    } from "./js/api.js";
+    import { guardOnboarding } from "./js/guard.js";
+    import { bindRouteLinks, navigate } from "./js/routes.js";
+    import { initializeDictionary } from "./js/signlang_dictionary.js";
+
+    bindRouteLinks();
+
+    const sidebar = document.querySelector("#appSidebar");
+    const sidebarToggle = document.querySelector("#sidebarToggle");
+    const sidebarScrim = document.querySelector("#sidebarScrim");
+    function setSidebar(open) {
+      sidebar.classList.toggle("is-open", open);
+      sidebarScrim.hidden = !open;
+      sidebarToggle.setAttribute("aria-expanded", String(open));
+      sidebarToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    }
+    sidebarToggle.addEventListener("click", () => {
+      setSidebar(!sidebar.classList.contains("is-open"));
+    });
+    sidebarScrim.addEventListener("click", () => setSidebar(false));
+
+    const tabs = [...document.querySelectorAll("[data-tab]")];
+    const panels = [...document.querySelectorAll("[data-panel]")];
+    function showHashTab() {
+      const name = location.hash.slice(1);
+      if (panels.some(panel => panel.dataset.panel === name)) showTab(name);
+    }
+    function showTab(name, updateHash = false) {
+      if (!panels.some((panel) => panel.dataset.panel === name)) return;
+      tabs.forEach((tab) => {
+        const active = tab.dataset.tab === name;
+        tab.classList.toggle("active", active);
+        if (tab.getAttribute("role") === "tab") {
+          tab.setAttribute("aria-selected", String(active));
+        }
+      });
+      panels.forEach((panel) => {
+        const active = panel.dataset.panel === name;
+        panel.classList.toggle("active", active);
+        panel.hidden = !active;
+      });
+      if (updateHash && location.hash !== `#${name}`) {
+        history.replaceState(null, "", `#${name}`);
+      }
+    }
+    showHashTab();
+    window.addEventListener("hashchange", showHashTab);
+    tabs.forEach((tab) => tab.addEventListener("click", () => {
+      showTab(tab.dataset.tab, true);
+      setSidebar(false);
+    }));
+    document.querySelectorAll(".app-sidebar [data-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        showTab(tab.dataset.tab, true);
+        setSidebar(false);
+      });
+    });
+
+    function applyPreferences(values) {
+      document.documentElement.dataset.theme = values.ui_theme;
+      document.documentElement.classList.toggle("large-captions", values.larger_text);
+      document.body.classList.toggle("hc", values.high_contrast);
+      document.body.classList.toggle("rm", values.reduced_motion);
+    }
+
+    async function loadPreferences() {
+      const result = await getPlatformPreferences();
+      if (!result?.ok) {
+        document.querySelector("#preferencesStatus").textContent =
+          result?.error?.message || "Could not load saved preferences.";
+        return;
+      }
+      const values = result.data;
+      document.querySelector("#prefConfidence").checked = values.recognition_confidence_display;
+      document.querySelector("#prefAutoPolish").checked = values.sentence_auto_polish;
+      document.querySelector("#prefHistory").checked = values.history_opt_in;
+      document.querySelector("#prefLargeText").checked = values.larger_text;
+      document.querySelector("#prefContrast").checked = values.high_contrast;
+      document.querySelector("#prefMotion").checked = values.reduced_motion;
+      document.querySelector("#prefTheme").value = values.ui_theme;
+      applyPreferences(values);
+    }
+
+    document.querySelector("#preferencesForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const values = {
+        recognition_confidence_display: document.querySelector("#prefConfidence").checked,
+        sentence_auto_polish: document.querySelector("#prefAutoPolish").checked,
+        history_opt_in: document.querySelector("#prefHistory").checked,
+        larger_text: document.querySelector("#prefLargeText").checked,
+        high_contrast: document.querySelector("#prefContrast").checked,
+        reduced_motion: document.querySelector("#prefMotion").checked,
+        ui_theme: document.querySelector("#prefTheme").value,
+      };
+      const result = await savePlatformPreferences(values);
+      document.querySelector("#preferencesStatus").textContent =
+        result?.ok ? "Preferences saved." : (result?.error?.message || "Could not save preferences.");
+      if (result?.ok) applyPreferences(values);
+    });
+
+    async function loadHistory() {
+      const result = await listRecognitionHistory();
+      const list = document.querySelector("#historyList");
+      const status = document.querySelector("#historyStatus");
+      list.replaceChildren();
+      if (!result?.ok) {
+        status.textContent = result?.error?.message || "Could not load recognition history.";
+        const error = document.createElement("li");
+        error.className = "empty";
+        error.textContent = "History is unavailable right now.";
+        list.append(error);
+        return;
+      }
+      status.textContent = "";
+      if (!result.data.sessions.length) {
+        const empty = document.createElement("li");
+        empty.className = "empty";
+        empty.textContent = "No saved recognition sessions.";
+        list.append(empty);
+        return;
+      }
+      result.data.sessions.forEach((item) => {
+        const li = document.createElement("li");
+        const title = document.createElement("strong");
+        title.textContent = item.compiled_sentence || "Untitled recognition session";
+        const meta = document.createElement("small");
+        meta.textContent =
+          `${item.started_at} · ${(item.recognized_signs || []).join(" | ")}`;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "chip-btn";
+        remove.textContent = "Delete";
+        remove.addEventListener("click", async () => {
+          const deleted = await deleteRecognitionHistory(item.id);
+          if (!deleted?.ok) {
+            status.textContent = deleted?.error?.message || "Could not delete this session.";
+            return;
+          }
+          await loadHistory();
+        });
+        li.append(title, meta, remove);
+        list.append(li);
+      });
+    }
+
+    function downloadText(formatName, content) {
+      const mime = formatName === "json"
+        ? "application/json"
+        : formatName === "csv"
+          ? "text/csv"
+          : "text/plain";
+      const blob = new Blob([content], { type: `${mime};charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `mindmatrix-recognition-history.${formatName}`;
+      link.hidden = true;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    for (const [id, formatName] of [
+      ["exportHistoryJson", "json"],
+      ["exportHistoryCsv", "csv"],
+      ["exportHistoryTxt", "txt"],
+    ]) {
+      document.querySelector(`#${id}`).addEventListener("click", async () => {
+        const result = await exportRecognitionHistory(formatName);
+        const status = document.querySelector("#historyStatus");
+        if (result?.ok) {
+          downloadText(formatName, result.data.content);
+          status.textContent = `Exported ${result.data.sessionCount} session(s) as ${formatName.toUpperCase()}.`;
+        } else {
+          status.textContent = result?.error?.message || "Could not export recognition history.";
+        }
+      });
+    }
+
+    async function loadPractice() {
+      const result = await listPracticePrompts();
+      const prompts = document.querySelector("#practicePrompts");
+      const attempts = document.querySelector("#practiceAttempts");
+      prompts.replaceChildren();
+      attempts.replaceChildren();
+      if (!result?.ok) {
+        prompts.textContent = result?.error?.message || "Practice data is unavailable right now.";
+        attempts.innerHTML = '<li class="empty">Practice attempts could not be loaded.</li>';
+        return;
+      }
+      const promptRows = result.data.prompts || [];
+      if (!promptRows.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No Phase 9 categories are available.";
+        prompts.append(empty);
+      }
+      promptRows.forEach((prompt) => {
+        const card = document.createElement("article");
+        card.className = "practice-card";
+        const title = document.createElement("strong");
+        title.textContent = `${prompt.label} — ${prompt.identifier}`;
+        const description = document.createElement("p");
+        description.textContent = prompt.description || "Practice this sign with the live recognizer.";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "chip-btn";
+        button.textContent = "Practice on Dashboard";
+        button.addEventListener("click", () => navigate("dashboard", { practice: prompt.label }));
+        card.append(title, description, button);
+        prompts.append(card);
+      });
+      const attemptRows = result.data.attempts || [];
+      if (!attemptRows.length) {
+        const empty = document.createElement("li");
+        empty.className = "empty";
+        empty.textContent = "No practice attempts yet.";
+        attempts.append(empty);
+      }
+      attemptRows.forEach((attempt) => {
+        const li = document.createElement("li");
+        li.textContent = `${attempt.prompt_label}: ${attempt.result}`;
+        if (Number.isFinite(attempt.confidence)) {
+          const confidence = document.createElement("small");
+          confidence.textContent = `${Math.round(attempt.confidence * 100)}%`;
+          li.append(confidence);
+        }
+        attempts.append(li);
+      });
+    }
+
+    async function loadDiagnostics() {
+      const result = await getPlatformDiagnostics("unknown");
+      const grid = document.querySelector("#diagnosticsGrid");
+      grid.replaceChildren();
+      if (!result?.ok) {
+        grid.textContent = result?.error?.message || "Diagnostics unavailable.";
+        return;
+      }
+      const data = result.data;
+      const rows = [
+        ["Database migration", `Version ${data.migrationVersion}`],
+        ["Active model", data.model.loaded ? (data.model.version || "Loaded") : "No trained model loaded"],
+        ["ONNX Runtime", data.onnxRuntimeAvailable ? "Available" : "Unavailable"],
+        ["LM Studio", data.lmStudio.reachable ? "Reachable" : "Unavailable"],
+        ["Camera", "Read-only: controlled by the dashboard"],
+      ];
+      rows.forEach(([label, value]) => {
+        const item = document.createElement("article");
+        item.innerHTML = "<strong></strong><span></span>";
+        item.querySelector("strong").textContent = label;
+        item.querySelector("span").textContent = value;
+        grid.append(item);
+      });
+    }
+
+    document.querySelector("#feedbackForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const note = document.querySelector("#feedbackNote").value;
+      const result = await saveFeedbackNote(note);
+      document.querySelector("#feedbackStatus").textContent =
+        result?.ok ? "Feedback saved locally." : (result?.error?.message || "Could not save feedback.");
+      if (result?.ok) document.querySelector("#feedbackNote").value = "";
+    });
+
+    guardOnboarding("dashboard").then(async (profile) => {
+      if (!profile) return;
+      await initializeDictionary(document);
+      await loadPreferences();
+      await loadHistory();
+      await loadPractice();
+      await loadDiagnostics();
+    });
+  </script>
+</body>
+</html>

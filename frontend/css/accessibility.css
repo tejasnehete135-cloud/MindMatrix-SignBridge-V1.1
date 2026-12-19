@@ -1,0 +1,166 @@
+html.large-captions #latestWord,
+html.large-captions #signs,
+html.large-captions #sentence,
+html.large-captions #recognitionHint {
+  font-size: 1.2em;
+}
+
+@media (forced-colors: active) {
+  :where(button, input, select, textarea, [role="button"], [tabindex]) {
+    forced-color-adjust: auto;
+  }
+
+  :where(:focus-visible) {
+    outline: 3px solid Highlight;
+  }
+
+  .camera-status::before,
+  .recording-indicator[data-active="true"]::before,
+  .ui-status-dot {
+    forced-color-adjust: none;
+  }
+}
+
+html.prominent-speak #speakBtn {
+  min-height: 48px;
+  padding-inline: 20px;
+  border-color: var(--cyan);
+  font-weight: 800;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.4);
+}
+
+.hold-ring {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  overflow: visible;
+}
+
+.hold-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.hold-ring-track {
+  stroke: var(--input-border);
+}
+
+.hold-ring-progress {
+  stroke: var(--violet);
+  stroke-dasharray: 88;
+  stroke-dashoffset: 88;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.demo-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border: 1px solid #ffd58a;
+  border-radius: 999px;
+  color: #ffd58a;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.demo-badge[hidden] {
+  display: none;
+}
+
+body.hc {
+  --bg-0: #000;
+  --bg-1: #080808;
+  --bg-2: #111;
+  --text: #fff;
+  --text-dim: #f0f0f0;
+  --card-bg: #050505;
+  --card-border: #fff;
+  --input-bg: #000;
+  --input-border: #fff;
+  --cyan: #00ffff;
+  --violet: #d6a8ff;
+}
+
+body.hc .bg-gradient {
+  background: #000;
+  
+}
+
+body.hc .latest strong {
+  background: none;
+  color: #fff;
+  -webkit-text-fill-color: currentColor;
+}
+
+body.hc .card::before {
+  display: none;
+}
+
+body.rm .bg-gradient,
+body.rm .orb,
+body.rm #particles,
+body.rm .live-dot i,
+body.rm .cam-avatar {
+  animation: none !important;
+  transition: none !important;
+}
+
+body.rm .hold-ring-progress {
+  transition: none !important;
+}
+
+#latest.low-confidence #latestWord {
+  opacity: 0.55;
+}
+
+.visual-alert-banner {
+  position: fixed;
+  z-index: 60;
+  inset: 12px 12px auto;
+  padding: 14px 20px;
+  border: 2px solid var(--cyan);
+  border-radius: 14px;
+  background: #041423;
+  color: #fff;
+  text-align: center;
+  font-weight: 800;
+}
+
+.visual-alert-banner[hidden] {
+  display: none;
+}
+
+.visual-alert-banner.flash {
+  animation: visual-alert-flash 600ms ease-in-out 2;
+}
+
+@keyframes visual-alert-flash {
+  0%, 100% { background: #041423; }
+  50% { background: #71334b; }
+}
+
+
+
+.retry-btn[hidden],
+#calibrationCard[hidden],
+#recognitionHint[hidden] {
+  display: none;
+}
+
+#calibrationCard {
+  margin: 10px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--card-bg);
+}
+
+#calibrationCard ul {
+  margin: 8px 0 12px 22px;
+}
+
+#recognitionHint {
+  margin: 8px 0;
+  color: var(--text-dim);
+}

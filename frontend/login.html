@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign in to MINDMATRIX SIGNBRIDGE AI – Smart Sign Language Communication System." />
+  <link rel="preload" href="./assets/cloud-assistant.svg" as="image" />
+  <title>Sign In | MINDMATRIX SIGNBRIDGE AI</title>
+  <style>
+/* =========================================================
+   MINDMATRIX SIGNBRIDGE AI – Login page styles
+   ========================================================= */
+
+:root {
+  --bg-0: #050816;
+  --bg-1: #0a1030;
+  --bg-2: #101a45;
+  --cyan: #22d3ee;
+  --violet: #8b5cf6;
+  --text: #e8ecff;
+  --text-dim: #9aa6d6;
+  --card-bg: rgba(14, 22, 58, 0.55);
+  --card-border: rgba(130, 160, 255, 0.22);
+  --input-bg: rgba(6, 12, 36, 0.6);
+  --input-border: rgba(130, 160, 255, 0.25);
+  --danger: #ff6b8a;
+  --success: #34d399;
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(34, 211, 238, 0.06);
+  --grad: linear-gradient(135deg, var(--cyan), var(--violet));
+  --font-head: "Poppins", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+[data-theme="light"] {
+  --bg-0: #eef3ff;
+  --bg-1: #e2eaff;
+  --bg-2: #d6e0ff;
+  --text: #0f1535;
+  --text-dim: #4b5688;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(90, 110, 220, 0.25);
+  --input-bg: rgba(255, 255, 255, 0.85);
+  --input-border: rgba(90, 110, 220, 0.3);
+  --shadow: 0 30px 70px rgba(70, 90, 190, 0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {  }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg-0);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+svg { display: block; }
+
+/* ---------- Background ---------- */
+.bg-gradient {
+  position: fixed; inset: 0; z-index: 0;
+  background: linear-gradient(120deg, var(--bg-0), var(--bg-1), #1a1247, var(--bg-2), var(--bg-0));
+  background-size: 400% 400%;
+  
+}
+
+
+.orb {
+  position: fixed; border-radius: 50%; z-index: 0; filter: blur(70px); opacity: 0.5;
+  pointer-events: none;
+}
+.orb-1 { width: 460px; height: 460px; background: var(--cyan); top: -140px; left: -120px; opacity: 0.28;  }
+.orb-2 { width: 520px; height: 520px; background: var(--violet); bottom: -200px; right: -140px; opacity: 0.32;  }
+.orb-3 { width: 260px; height: 260px; background: #3b82f6; top: 45%; left: 42%; opacity: 0.16;  }
+
+/* ---------- Layout ---------- */
+.page {
+  position: relative; z-index: 2;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(24px, 4vw, 70px);
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(20px, 3.5vw, 48px);
+}
+
+/* ---------- Hero (left) ---------- */
+.hero { display: flex; flex-direction: column; gap: clamp(20px, 3vh, 34px); min-width: 0; }
+
+.logo { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; width: fit-content; }
+.logo-mark { width: 40px; height: 40px; padding: 4px; flex: none; border-radius: 9px; background: #142b50; box-shadow: 0 7px 18px rgba(20, 48, 89, 0.3); }
+
+.logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+.logo-name { font-family: var(--font-head); font-weight: 700; font-size: 0.98rem; letter-spacing: -0.025em; color: #f5f2ff; white-space: nowrap; }
+.brand-main { color: inherit; }
+.brand-sub { color: #f5f2ff; font-weight: 600; }
+.logo-text small { color: #aaa4c2; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em; margin-top: 4px; text-transform: uppercase; }
+
+.hero-copy h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.05;
+  background: linear-gradient(135deg, #fff 10%, var(--cyan) 55%, var(--violet));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+[data-theme="light"] .hero-copy h1 { background: linear-gradient(135deg, #0f1535, #0891b2 55%, #7c3aed); -webkit-background-clip: text; background-clip: text; }
+.tagline { font-family: var(--font-head); font-weight: 600; font-size: clamp(1.05rem, 2vw, 1.4rem); margin-top: 12px; color: var(--cyan); }
+.desc { margin-top: 10px; max-width: 460px; color: var(--text-dim); line-height: 1.65; }
+
+/* Avatar stage */
+.stage {
+  position: relative; width: 100%; max-width: 440px; aspect-ratio: 300 / 380;
+  max-height: 46vh; margin-top: 4px;
+}
+.stage::before { content: ""; position: absolute; z-index: 0; width: 76%; aspect-ratio: 1; left: 50%; top: 51%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 50% 42%, rgba(38, 193, 226, .2), rgba(94, 70, 202, .13) 54%, rgba(11, 18, 48, .02) 72%); box-shadow: inset 0 0 0 1px rgba(147, 197, 253, .12), 0 22px 60px rgba(20, 18, 80, .2); }
+.stage .avatar { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%;  filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.32)); }
+
+
+.ring { position: absolute; border-radius: 50%; border: 1px solid rgba(34, 211, 238, 0.3); left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.ring-a { width: 92%; aspect-ratio: 1;  border-style: dashed; }
+.ring-b { width: 120%; aspect-ratio: 1; border-color: rgba(139, 92, 246, 0.25);  }
+
+
+.float-hand { position: absolute; width: 58px; height: 58px; opacity: 0.8; filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.55)); }
+.float-hand { z-index: 3; }
+.fh-1 { top: 8%; left: -6%;  }
+.fh-2 { top: 38%; right: -10%; width: 48px; height: 48px;  }
+.fh-3 { bottom: 10%; left: -2%; width: 44px; height: 44px;  }
+
+
+.eyes {  transform-origin: 150px 165px; }
+
+.wave-hand { transform-origin: 243px 300px;  }
+
+.pulse-dot {  }
+
+
+.avatar[data-state="listening"] { --av-sway: 1.8; }
+.avatar[data-state="explaining"] { --av-wob: 7; }
+
+.avatar .av-breath { transform-origin: 150px 386px;  }
+
+
+.avatar .av-pulse {  }
+
+
+/* Head: state pose (transitioned) + idle/listening sway (animated) */
+.avatar .av-head { transform-origin: 150px 214px;  }
+.avatar .av-headfx { transform-origin: 150px 214px;  }
+
+.avatar[data-state="welcome"] .av-head { transform: translateY(3px) rotate(2.5deg); }
+.avatar[data-state="thinking"] .av-head { transform: translateY(-2px) rotate(-4deg); }
+.avatar[data-state="listening"] .av-head { transform: rotate(-4deg); }
+
+/* Eyes */
+.avatar .av-eyes { transform-origin: 150px 152px;  scale: 1;  }
+
+.avatar[data-state="listening"] .av-eyes { scale: 1.05; }
+.avatar .av-gaze {  }
+.avatar[data-state="thinking"] .av-gaze { transform: translate(3px, -4.5px); }
+.avatar[data-state="welcome"] .av-gaze { transform: translate(0, 1px); }
+
+/* Brows */
+.avatar .av-brow {  }
+.avatar .av-browL { transform-origin: 122px 130px; }
+.avatar .av-browR { transform-origin: 178px 130px; }
+.avatar[data-state="welcome"] .av-brow { transform: translateY(-1.5px); }
+.avatar[data-state="explaining"] .av-brow { transform: translateY(-1px); }
+.avatar[data-state="listening"] .av-brow { transform: translateY(-2.5px); }
+.avatar[data-state="thinking"] .av-browL { transform: translateY(1px) rotate(3deg); }
+.avatar[data-state="thinking"] .av-browR { transform: translateY(-5px) rotate(-6deg); }
+
+/* Mouth */
+.avatar .av-m {  }
+.avatar .av-m-open, .avatar .av-m-hmm { opacity: 0; }
+.avatar[data-state="explaining"] .av-m-smile { opacity: 0; }
+.avatar[data-state="explaining"] .av-m-open { opacity: 1; }
+.avatar[data-state="thinking"] .av-m-smile { opacity: 0; }
+.avatar[data-state="thinking"] .av-m-hmm { opacity: 1; }
+.avatar .av-talk { transform-origin: 150px 186px;  }
+
+
+/* Arms: shoulder -> elbow -> wrist, each joint rotates smoothly */
+.avatar .av-ul { transform-origin: 84px 268px; transform: rotate(5deg); }
+.avatar .av-fa { transform-origin: 84px 320px; }
+.avatar .av-hand { transform-origin: 84px 366px; opacity: 0; }
+.avatar .av-ul, .avatar .av-fa, .avatar .av-hand {  }
+.avatar .av-fwob { transform-origin: 84px 320px;  }
+.avatar .av-armR .av-fwob {  }
+
+
+/* Welcome: Namaste */
+.avatar[data-state="welcome"] .av-ul { transform: rotate(-20.6deg); }
+.avatar[data-state="welcome"] .av-fa { transform: rotate(-87.2deg); }
+.avatar[data-state="welcome"] .av-hand { transform: rotate(-72.2deg); opacity: 1; }
+
+/* Explaining: open hands at chest height */
+.avatar[data-state="explaining"] .av-ul { transform: rotate(8deg); }
+.avatar[data-state="explaining"] .av-fa { transform: rotate(-133deg); }
+.avatar[data-state="explaining"] .av-hand { transform: rotate(-15deg); opacity: 1; }
+
+/* Thinking: viewer-right hand rests near the chin */
+.avatar[data-state="thinking"] .av-armR .av-ul { transform: rotate(-72.8deg); }
+.avatar[data-state="thinking"] .av-armR .av-fa { transform: rotate(-116.4deg); }
+.avatar[data-state="thinking"] .av-armR .av-hand { transform: rotate(24.2deg); opacity: 1; }
+
+
+.avatar-note { margin: -8px 0 0; color: var(--text-dim); font-size: .76rem; letter-spacing: .04em; text-align: center; opacity: .9; }
+/* ---------- Card (right) ---------- */
+.card-wrap { display: flex; justify-content: center; min-width: 0; }
+
+.card {
+  position: relative; width: 100%; max-width: 480px;
+  padding: clamp(24px, 3.2vw, 40px);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: var(--shadow);
+  
+}
+.card::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.7), transparent 35%, transparent 65%, rgba(139, 92, 246, 0.7));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none; opacity: 0.8;
+}
+
+.card.shake {  }
+
+
+.card-tools { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: 8px; }
+
+.lang {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+  border: 1px solid var(--input-border); border-radius: 999px; background: var(--input-bg);
+}
+.lang svg { width: 16px; height: 16px; stroke: var(--cyan); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lang select {
+  background: transparent; color: var(--text); border: 0; font: 500 0.82rem var(--font-body); cursor: pointer; outline: none;
+}
+.lang select option { color: #111; }
+.lang:focus-within { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2); }
+
+.icon-btn {
+  width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer;
+  background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 50%; color: var(--text);
+  
+}
+.icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn:hover { transform: rotate(18deg); border-color: var(--cyan); box-shadow: 0 0 14px rgba(34, 211, 238, 0.4); }
+.icon-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.i-sun { display: none; }
+[data-theme="light"] .i-sun { display: block; }
+[data-theme="light"] .i-moon { display: none; }
+
+.card-head h2 { font-family: var(--font-head); font-weight: 700; font-size: 2rem; }
+.card-head p { color: var(--text-dim); margin-top: 6px; font-size: 0.95rem; }
+
+/* Onboarding progress */
+.progress { width: 100%; margin-bottom: 22px; }
+.progress-label { font-family: var(--font-head); font-weight: 600; font-size: 0.82rem; color: var(--cyan); margin-bottom: 8px; letter-spacing: 0.02em; }
+.progress-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.progress-bar span { height: 6px; border-radius: 999px; background: var(--input-border); overflow: hidden; position: relative; }
+.progress-bar span.done { background: var(--grad); box-shadow: 0 0 10px rgba(34, 211, 238, 0.5); }
+.progress-bar span.current::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); transform: translateX(-100%);  }
+
+
+.config-banner {
+  margin-top: 18px; padding: 12px 14px; border-radius: 14px; font-size: 0.82rem; line-height: 1.5;
+  background: rgba(255, 190, 70, 0.12); border: 1px solid rgba(255, 190, 70, 0.45); color: #ffd58a;
+}
+[data-theme="light"] .config-banner { color: #8a5a00; }
+.config-banner code { background: rgba(255, 255, 255, 0.12); padding: 1px 6px; border-radius: 6px; }
+
+form { margin-top: 24px; display: flex; flex-direction: column; gap: 18px; }
+
+.field label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 8px; color: var(--text); }
+
+.input-wrap { position: relative; }
+.input-wrap input {
+  width: 100%; height: 52px; padding: 0 48px 0 46px;
+  background: var(--input-bg); color: var(--text);
+  border: 1px solid var(--input-border); border-radius: 16px;
+  font: 400 0.95rem var(--font-body); outline: none;
+  
+}
+.input-wrap input::placeholder { color: var(--text-dim); opacity: 0.8; }
+.input-wrap input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.16), 0 0 22px rgba(34, 211, 238, 0.18);
+  transform: translateY(-1px);
+}
+.i-left {
+  position: absolute; left: 15px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%);
+  stroke: var(--text-dim); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+   pointer-events: none;
+}
+.input-wrap:focus-within .i-left { stroke: var(--cyan); filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.7)); }
+
+.field.invalid .input-wrap input { border-color: var(--danger); box-shadow: 0 0 0 4px rgba(255, 107, 138, 0.14); }
+.field.valid .input-wrap input { border-color: rgba(52, 211, 153, 0.6); }
+
+.error {
+  font-size: 0.78rem; color: var(--danger); display: flex; align-items: center; gap: 6px;
+  max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-4px);
+  
+}
+.error.show { max-height: 40px; opacity: 1; transform: none; margin-top: 7px; }
+.error.show::before { content: "!"; display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--danger); color: #fff; font-size: 0.65rem; font-weight: 700; flex: none; }
+
+.eye {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer;
+  background: none; border: 0; border-radius: 10px; color: var(--text-dim);
+  
+}
+.eye:hover { color: var(--cyan); background: rgba(34, 211, 238, 0.1); }
+.eye:focus-visible { outline: 2px solid var(--cyan); }
+.eye svg { grid-area: 1 / 1; width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;  }
+.eye .i-eye-off { opacity: 0; transform: scale(0.6) rotate(-20deg); }
+.eye[aria-pressed="true"] .i-eye { opacity: 0; transform: scale(0.6) rotate(20deg); }
+.eye[aria-pressed="true"] .i-eye-off { opacity: 1; transform: none; }
+
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.check { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; font-size: 0.85rem; color: var(--text-dim); user-select: none; }
+.check input { position: absolute; opacity: 0; pointer-events: none; }
+.check .box {
+  width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--input-border);
+  background: var(--input-bg); display: grid; place-items: center; 
+}
+.check .box svg { width: 14px; height: 14px; stroke: #fff; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24;  }
+.check input:checked + .box { background: var(--grad); border-color: transparent; box-shadow: 0 0 12px rgba(34, 211, 238, 0.5); }
+.check input:checked + .box svg { stroke-dashoffset: 0; }
+.check input:focus-visible + .box { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.link { color: var(--cyan); text-decoration: none; font-size: 0.85rem; font-weight: 500; position: relative;  }
+.link::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 1.5px; background: var(--grad);  }
+.link:hover::after, .link:focus-visible::after { width: 100%; }
+.link:focus-visible { outline: none; }
+.link.strong { font-weight: 600; font-size: 0.9rem; }
+#guestBtn { appearance: none; padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
+#guestBtn:disabled { cursor: wait; }
+#guestBtn.loading .btn-label { opacity: 0; }
+#guestBtn.loading .spinner { opacity: 1; }
+
+/* Primary button */
+.btn-primary {
+  position: relative; overflow: hidden; width: 100%; min-height: 54px; padding: 14px 18px;
+  border: 0; border-radius: 16px; cursor: pointer; color: #fff;
+  font: 700 0.82rem var(--font-head); letter-spacing: 0.06em; text-align: center;
+  background: linear-gradient(120deg, var(--cyan), #5b8cff 50%, var(--violet));
+  background-size: 200% 100%;
+  box-shadow: 0 10px 28px rgba(79, 140, 255, 0.35);
+  
+}
+.btn-primary::before {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg); 
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px); background-position: 100% 0;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.5), 0 14px 40px rgba(34, 211, 238, 0.5), 0 0 40px rgba(139, 92, 246, 0.35);
+}
+.btn-primary:hover:not(:disabled)::before { left: 130%; }
+.btn-primary:active:not(:disabled) { transform: translateY(0) scale(0.99); }
+.btn-primary:focus-visible { outline: 3px solid rgba(34, 211, 238, 0.6); outline-offset: 3px; }
+.btn-primary:disabled { cursor: not-allowed; opacity: 0.9; }
+
+.spinner {
+  position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border: 3px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; border-radius: 50%;
+  opacity: 0;  pointer-events: none;
+}
+
+.btn-primary.loading .btn-label { opacity: 0; }
+.btn-primary.loading .spinner { opacity: 1; }
+
+.switch { text-align: center; margin-top: 22px; font-size: 0.9rem; color: var(--text-dim); }
+.switch .link { margin-left: 4px; }
+
+.card-foot { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--card-border); text-align: center; font-size: 0.78rem; color: var(--text-dim); }
+.card-foot nav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.muted-link { color: var(--text-dim); text-decoration: none;  }
+.muted-link:hover, .muted-link:focus-visible { color: var(--cyan); outline: none; }
+
+/* ---------- Toasts ---------- */
+.toasts { position: fixed; top: 18px; right: 18px; z-index: 50; display: flex; flex-direction: column; gap: 10px; width: min(380px, calc(100vw - 36px)); }
+.toast {
+  display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px;
+  background: rgba(12, 18, 50, 0.92); color: #eef1ff; border: 1px solid rgba(130, 160, 255, 0.3);
+  backdrop-filter: blur(14px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+   position: relative; overflow: hidden;
+}
+.toast.out {  }
+.toast .t-icon { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; }
+.toast.success { border-color: rgba(52, 211, 153, 0.55); } .toast.success .t-icon { background: var(--success); color: #05261a; }
+.toast.error { border-color: rgba(255, 107, 138, 0.55); } .toast.error .t-icon { background: var(--danger); color: #3a0716; }
+.toast.info { border-color: rgba(34, 211, 238, 0.55); } .toast.info .t-icon { background: var(--cyan); color: #04202a; }
+.toast .t-body { flex: 1; min-width: 0; font-size: 0.88rem; line-height: 1.45; }
+.toast .t-body strong { display: block; font-family: var(--font-head); font-size: 0.9rem; margin-bottom: 2px; }
+.toast .t-close { background: none; border: 0; color: #9aa6d6; cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 2px 4px; }
+.toast .t-bar { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--grad); width: 100%; transform-origin: left;  }
+
+
+
+
+/* ---------- Dialog ---------- */
+dialog {
+  margin: auto; border: 1px solid var(--card-border); border-radius: 22px; max-width: min(560px, 92vw);
+  background: var(--bg-1); color: var(--text); box-shadow: var(--shadow);
+}
+dialog::backdrop { background: rgba(3, 6, 20, 0.7); backdrop-filter: blur(4px); }
+.dialog-body { padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.dialog-body h3 { font-family: var(--font-head); }
+#legalText { color: var(--text-dim); font-size: 0.9rem; line-height: 1.65; max-height: 50vh; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+.btn-ghost {
+  align-self: flex-end; padding: 10px 20px; border-radius: 12px; cursor: pointer; font: 600 0.85rem var(--font-body);
+  color: var(--text); background: transparent; border: 1px solid var(--input-border); 
+}
+.btn-ghost:hover { border-color: var(--cyan); box-shadow: 0 0 14px rgba(34, 211, 238, 0.35); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .page { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
+  .hero { align-items: center; text-align: center; }
+  .hero-copy .desc { margin-inline: auto; }
+  .stage { max-width: 300px; max-height: none; }
+  .logo { text-align: left; }
+  .card-wrap { order: 2; }
+}
+@media (max-width: 520px) {
+  .stage { max-width: 230px; }
+  .float-hand { width: 38px; height: 38px; }
+  .card { border-radius: 22px; }
+  .card-head h2 { font-size: 1.7rem; }
+  .logo-name { font-size: 1rem; }
+  .logo-mark { width: 44px; height: 44px; }
+  .row-between { justify-content: center; }
+  .toasts { top: 10px; right: 10px; }
+}
+
+
+
+</style>
+  <link rel="stylesheet" href="./css/no-motion.css" />
+  <link rel="stylesheet" href="./css/assistant.css" />
+  <link rel="stylesheet" href="./css/login-picker.css" />
+  <link rel="stylesheet" href="./css/vibrant-theme.css" />
+  <link rel="icon" type="image/png" href="./assets/signbridge-mark.png" />
+  <link rel="stylesheet" href="./css/branding.css" />
+  <link rel="stylesheet" href="./css/design-tokens.css">
+  <link rel="stylesheet" href="./css/design-system.css">
+</head>
+<body>
+
+  <!-- Shared SVG symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gMain" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#22d3ee" />
+        <stop offset="1" stop-color="#8b5cf6" />
+      </linearGradient>
+      <symbol id="hand" viewBox="0 0 64 64">
+        <g fill="none" stroke="url(#gMain)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="18" y="30" width="28" height="26" rx="10" />
+          <rect x="18" y="10" width="6" height="26" rx="3" />
+          <rect x="26" y="5" width="6" height="30" rx="3" />
+          <rect x="34" y="8" width="6" height="28" rx="3" />
+          <rect x="42" y="14" width="6" height="24" rx="3" />
+          <path d="M18 40 L9 32 a3.2 3.2 0 0 1 4.5 -4.5 L20 34" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Background layers -->
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+  <main class="page">
+
+    <!-- ============ LEFT SECTION ============ -->
+    <section class="hero" aria-label="MINDMATRIX SIGNBRIDGE AI introduction">
+      <a class="logo" href="#" data-route="login" aria-label="MINDMATRIX SIGNBRIDGE AI">
+        <img class="logo-mark" src="./assets/signbridge-mark.png" alt="" />
+        <span class="logo-text">
+          <span class="logo-name"><span class="brand-main">MindMatrix</span> <span class="brand-sub">SignBridge</span></span>
+          <small>AI SIGN LANGUAGE</small>
+        </span>
+      </a>
+
+      <div class="hero-copy">
+        <h1 data-i18n="welcome">Welcome Back!</h1>
+        <p class="tagline" data-i18n="tagline">Communication Without Barriers.</p>
+        <p class="desc" data-i18n="description">Reconnect with a smarter and more inclusive way of communication.</p>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="ring ring-a"></div>
+        <div class="ring ring-b"></div>
+
+        <svg class="float-hand fh-1"><use href="#hand" /></svg>
+        <svg class="float-hand fh-2"><use href="#hand" /></svg>
+        <svg class="float-hand fh-3"><use href="#hand" /></svg>
+
+        <img class="cloud-assistant" src="./assets/cloud-assistant-cutout.png" alt="" />
+        <!-- 3D-style male AI assistant avatar -->
+        <svg class="avatar" viewBox="0 0 300 380" role="img" aria-label="AI assistant avatar" data-state="idle">
+          <defs>
+            <radialGradient id="avGlow" cx="50%" cy="45%" r="55%">
+              <stop offset="0" stop-color="#22d3ee" stop-opacity=".38" />
+              <stop offset="1" stop-color="#22d3ee" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="avSkin" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f8d6b8" />
+              <stop offset="1" stop-color="#e5b08b" />
+            </linearGradient>
+            <linearGradient id="avHair" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2c2845" />
+              <stop offset="1" stop-color="#14111f" />
+            </linearGradient>
+            <linearGradient id="avSuit" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#26397a" />
+              <stop offset="1" stop-color="#0e183c" />
+            </linearGradient>
+            <linearGradient id="avSleeve" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#243a7c" />
+              <stop offset="1" stop-color="#162760" />
+            </linearGradient>
+            <radialGradient id="avIris" cx=".5" cy=".38" r=".7">
+              <stop offset="0" stop-color="#9a6a45" />
+              <stop offset="1" stop-color="#3d2416" />
+            </radialGradient>
+            <clipPath id="avEyeClip">
+              <ellipse cx="124" cy="152" rx="11.5" ry="12.5" />
+              <ellipse cx="176" cy="152" rx="11.5" ry="12.5" />
+            </clipPath>
+            <filter id="avBlur"><feGaussianBlur stdDeviation="6" /></filter>
+          </defs>
+
+          <ellipse cx="150" cy="200" rx="145" ry="165" fill="url(#avGlow)" />
+          <ellipse cx="150" cy="366" rx="95" ry="10" fill="#000" opacity=".35" filter="url(#avBlur)" />
+
+          <g class="av-breath">
+            <!-- Jacket / torso -->
+            <path d="M36 386C36 318 44 268 86 259Q106 253 122 250Q150 262 178 250Q194 253 214 259C256 268 264 318 264 386Z" fill="url(#avSuit)" />
+            <path d="M36 386C36 318 44 268 86 259Q106 253 122 250M264 386C264 318 256 268 214 259Q194 253 178 250" fill="none" stroke="#22d3ee" stroke-opacity=".3" stroke-width="2" />
+            <path d="M122 250Q150 262 178 250L150 316Z" fill="#eaf2ff" />
+            <path d="M122 250L150 316 178 250" fill="none" stroke="#22d3ee" stroke-opacity=".9" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M150 316V386" stroke="#22d3ee" stroke-opacity=".45" stroke-width="1.6" />
+            <path d="M122 250L150 316 116 344 82 286Z" fill="#0a1230" opacity=".32" />
+            <path d="M178 250L150 316 184 344 218 286Z" fill="#0a1230" opacity=".32" />
+            <rect x="187" y="322" width="22" height="14" rx="4" fill="#0a1230" stroke="#22d3ee" stroke-opacity=".8" stroke-width="1.3" />
+            <circle cx="198" cy="329" r="2.6" fill="#22d3ee" class="av-pulse" />
+
+            <!-- Neck -->
+            <path d="M134 196h32v50c0 9-7 15-16 15s-16-6-16-15z" fill="#e0aa85" />
+            <ellipse cx="150" cy="227" rx="15" ry="6" fill="#b06d49" opacity=".28" />
+
+            <!-- Head -->
+            <g transform="translate(0 10) translate(150 214) scale(1.08) translate(-150 -214)">
+            <g class="av-head">
+              <g class="av-headfx">
+                <!-- ears -->
+                <ellipse cx="94" cy="153" rx="8.5" ry="12" fill="#e2ae89" />
+                <ellipse cx="206" cy="153" rx="8.5" ry="12" fill="#e2ae89" />
+
+                <!-- face -->
+                <path d="M95 138C95 100 120 82 150 82C180 82 205 100 205 138C205 170 190 212 150 214C110 212 95 170 95 138Z" fill="url(#avSkin)" />
+                <ellipse cx="112" cy="177" rx="10.5" ry="6.2" fill="#ff7f7a" opacity=".15" />
+                <ellipse cx="188" cy="177" rx="10.5" ry="6.2" fill="#ff7f7a" opacity=".15" />
+
+                <!-- hair -->
+                <path d="M92 152C79 98 98 48 150 45C203 43 223 94 208 152L205 140C203 124 196 112 183 106C168 112 150 109 132 111C118 113 108 123 104 140Z" fill="url(#avHair)" />
+                <path d="M100 92C110 58 160 38 202 72C184 60 156 62 132 80C120 88 110 92 100 92Z" fill="#413a6e" opacity=".6" />
+                <path d="M120 104C140 92 166 94 184 108" fill="none" stroke="#4a4380" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M126 62C140 52 164 52 182 62" fill="none" stroke="#7a72c4" stroke-opacity=".6" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M98 108C102 96 110 88 120 84" fill="none" stroke="#4a4380" stroke-opacity=".6" stroke-width="2" stroke-linecap="round" />
+
+                <!-- eyes -->
+                <g class="av-eyes">
+                  <ellipse cx="124" cy="152" rx="11.5" ry="12.5" fill="#ffffff" />
+                  <ellipse cx="176" cy="152" rx="11.5" ry="12.5" fill="#ffffff" />
+                  <g clip-path="url(#avEyeClip)">
+                    <g class="av-gaze">
+                      <circle cx="124" cy="153" r="8.8" fill="url(#avIris)" />
+                      <circle cx="176" cy="153" r="8.8" fill="url(#avIris)" />
+                      <circle cx="124" cy="153" r="8.8" fill="none" stroke="#22d3ee" stroke-opacity=".4" stroke-width="1.2" />
+                      <circle cx="176" cy="153" r="8.8" fill="none" stroke="#22d3ee" stroke-opacity=".4" stroke-width="1.2" />
+                      <circle cx="124" cy="153" r="4.4" fill="#170d08" />
+                      <circle cx="176" cy="153" r="4.4" fill="#170d08" />
+                      <circle cx="120.5" cy="148.5" r="3.2" fill="#fff" />
+                      <circle cx="172.5" cy="148.5" r="3.2" fill="#fff" />
+                      <circle cx="127.5" cy="157.5" r="1.6" fill="#fff" opacity=".9" />
+                      <circle cx="179.5" cy="157.5" r="1.6" fill="#fff" opacity=".9" />
+                    </g>
+                  </g>
+                  <path d="M111.5 148.5Q124 138 136.5 148.5M163.5 148.5Q176 138 188.5 148.5" fill="none" stroke="#1b1020" stroke-width="2.6" stroke-linecap="round" />
+                </g>
+
+                <!-- brows -->
+                <path class="av-brow av-browL" d="M107 133Q121 125.5 138 130.5" fill="none" stroke="#2a1c1c" stroke-width="4.2" stroke-linecap="round" />
+                <path class="av-brow av-browR" d="M162 130.5Q179 125.5 193 133" fill="none" stroke="#2a1c1c" stroke-width="4.2" stroke-linecap="round" />
+
+                <!-- nose -->
+                <path d="M146.5 168Q150 172.5 153.5 168" fill="none" stroke="#c98a66" stroke-width="2.2" stroke-linecap="round" />
+
+                <!-- mouths (cross-faded by state) -->
+                <g class="av-mouth">
+                  <path class="av-m av-m-smile" d="M136 186Q150 197 164 186" fill="none" stroke="#9b4a43" stroke-width="3.3" stroke-linecap="round" />
+                  <g class="av-m av-m-open">
+                    <g class="av-talk">
+                      <path d="M136 184.5C139 201 161 201 164 184.5Q150 189.5 136 184.5Z" fill="#8e3b3b" />
+                      <path d="M139.5 186.5Q150 190.5 160.5 186.5L159.5 189Q150 192.5 140.5 189Z" fill="#fff" />
+                      <ellipse cx="150" cy="195.5" rx="6.5" ry="3" fill="#d9706c" />
+                    </g>
+                  </g>
+                  <path class="av-m av-m-hmm" d="M140 190Q150 192.5 161 186.5" fill="none" stroke="#9b4a43" stroke-width="3.1" stroke-linecap="round" />
+                </g>
+              </g>
+            </g>
+            </g>
+
+            <!-- Left arm (viewer's left) -->
+            <g class="av-arm av-armL">
+              <g class="av-ul">
+                <rect x="70" y="256" width="28" height="76" rx="14" fill="url(#avSleeve)" />
+                <path d="M71.5 270V312" fill="none" stroke="#22d3ee" stroke-opacity=".28" stroke-width="1.2" stroke-linecap="round" />
+                <g class="av-fa">
+                  <g class="av-fwob">
+                    <g class="av-hand">
+        <g transform="translate(84 362) scale(1.28) translate(-84 -362)">
+                      <ellipse cx="98" cy="376" rx="5.2" ry="10.5" transform="rotate(-16 98 376)" fill="url(#avSkin)" />
+                      <rect x="71" y="360" width="26" height="34" rx="12" fill="url(#avSkin)" />
+                      <path d="M78 380V392M84 379V394M90 380V392" fill="none" stroke="#c98a66" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round" />
+                    </g>
+        </g>
+                    <circle cx="84" cy="320" r="13.5" fill="url(#avSleeve)" />
+                    <rect x="71" y="308" width="26" height="60" rx="13" fill="url(#avSleeve)" />
+                    <rect x="70.5" y="356" width="27" height="5" rx="2.5" fill="#22d3ee" opacity=".9" />
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- Right arm (viewer's right): same arm, mirrored -->
+            <g transform="translate(300 0) scale(-1 1)">
+              <g class="av-arm av-armR">
+                <g class="av-ul">
+                  <rect x="70" y="256" width="28" height="76" rx="14" fill="url(#avSleeve)" />
+                  <path d="M71.5 270V312" fill="none" stroke="#22d3ee" stroke-opacity=".28" stroke-width="1.2" stroke-linecap="round" />
+                  <g class="av-fa">
+                    <g class="av-fwob">
+                      <g class="av-hand">
+        <g transform="translate(84 362) scale(1.28) translate(-84 -362)">
+                        <ellipse cx="98" cy="376" rx="5.2" ry="10.5" transform="rotate(-16 98 376)" fill="url(#avSkin)" />
+                        <rect x="71" y="360" width="26" height="34" rx="12" fill="url(#avSkin)" />
+                        <path d="M78 380V392M84 379V394M90 380V392" fill="none" stroke="#c98a66" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round" />
+                      </g>
+        </g>
+                      <circle cx="84" cy="320" r="13.5" fill="url(#avSleeve)" />
+                      <rect x="71" y="308" width="26" height="60" rx="13" fill="url(#avSleeve)" />
+                      <rect x="70.5" y="356" width="27" height="5" rx="2.5" fill="#22d3ee" opacity=".9" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <p class="avatar-note">Your SignBridge assistant is here to help.</p>
+    </section>
+
+    <!-- ============ RIGHT SECTION ============ -->
+    <section class="card-wrap">
+      <div class="card" id="loginCard">
+
+        <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Step 1 of 4 – Sign In">
+          <div class="progress-label">Step 1 of 4 – Sign In</div>
+          <div class="progress-bar" aria-hidden="true">
+            <span class="done current"></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <header class="card-head">
+          <h2 data-i18n="signIn">Sign In</h2>
+          <p data-i18n="subtitle">Welcome back! Please enter your details.</p>
+        </header>
+
+        <form id="loginForm" novalidate autocomplete="on">
+
+          <div class="field" id="emailField">
+            <label for="email" data-i18n="emailLabel">Email Address</label>
+            <div class="input-wrap">
+              <svg class="i-left" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m3.5 7.5 8.5 6 8.5-6" /></svg>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email"
+                     placeholder="Enter your registered email" data-i18n-placeholder="emailPh"
+                     aria-describedby="emailError" />
+            </div>
+            <p class="error" id="emailError" role="alert"></p>
+          </div>
+
+          <div class="field" id="passwordField">
+            <label for="password" data-i18n="passwordLabel">Password</label>
+            <div class="input-wrap">
+              <svg class="i-left" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="3" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></svg>
+              <input type="password" id="password" name="password" autocomplete="current-password"
+                     placeholder="Enter your password" data-i18n-placeholder="passwordPh"
+                     aria-describedby="passwordError" />
+              <button type="button" class="eye" id="togglePassword" aria-label="Show password" aria-pressed="false">
+                <svg class="i-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg>
+                <svg class="i-eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.5 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1M9.9 9.9a3 3 0 0 0 4.2 4.2" /></svg>
+              </button>
+            </div>
+            <p class="error" id="passwordError" role="alert"></p>
+          </div>
+
+          <div class="row-between">
+            <label class="check">
+              <input type="checkbox" id="remember" />
+              <span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+              <span data-i18n="remember">Remember Me</span>
+            </label>
+            <a href="#" id="forgotLink" class="link" data-i18n="forgot">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn-primary" id="loginBtn">
+            <span class="btn-label" data-i18n="loginBtn">LOGIN TO MINDMATRIX SIGNBRIDGE AI</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <p class="switch">
+          <span data-i18n="noAccount">Don't have an account?</span>
+          <a href="#" data-route="register" class="link strong" data-i18n="createAccount">Create Account</a>
+        </p>
+        <p class="switch">
+          <button type="button" id="guestBtn" class="link strong" aria-busy="false">
+            <span class="btn-label">Continue as guest</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </p>
+
+        <footer class="card-foot">
+          <nav aria-label="Legal">
+            <a href="#" class="muted-link" data-modal="privacy" data-i18n="privacy">Privacy Policy</a>
+            <span aria-hidden="true">•</span>
+            <a href="#" class="muted-link" data-modal="terms" data-i18n="terms">Terms and Conditions</a>
+          </nav>
+          <p>© 2026 MINDMATRIX SIGNBRIDGE AI</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Legal modal -->
+  <dialog id="legalDialog" aria-labelledby="legalTitle">
+    <div class="dialog-body">
+      <h3 id="legalTitle"></h3>
+      <div id="legalText"></div>
+      <button type="button" class="btn-ghost" id="legalClose">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Toasts -->
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module">
+/* =========================================================
+   MINDMATRIX SIGNBRIDGE AI – Login logic (offline local auth)
+   ========================================================= */
+
+import { loginUser, continueAsGuest, getProfile } from "./js/api.js";
+import { redirectLoggedInUser } from "./js/guard.js";
+import { loadSession } from "./js/session.js";
+import { bindRouteLinks, navigate } from "./js/routes.js";
+bindRouteLinks();
+
+/* ---------------------------------------------------------
+   1. LOCAL AUTH CONFIGURATION
+   --------------------------------------------------------- */
+const BRAND = "MINDMATRIX SIGNBRIDGE AI";
+/* ---------------------------------------------------------
+   2. DOM REFERENCES
+   --------------------------------------------------------- */
+const $ = (sel) => document.querySelector(sel);
+const form = $("#loginForm");
+const emailInput = $("#email");
+const passwordInput = $("#password");
+const emailField = $("#emailField");
+const passwordField = $("#passwordField");
+const emailError = $("#emailError");
+const passwordError = $("#passwordError");
+const rememberBox = $("#remember");
+const loginBtn = $("#loginBtn");
+const guestBtn = $("#guestBtn");
+const toggleBtn = $("#togglePassword");
+const forgotLink = $("#forgotLink");
+const card = $("#loginCard");
+const toasts = $("#toasts");
+
+/* ---------------------------------------------------------
+   3. TRANSLATIONS (English, Hindi, Marathi)
+   The product name is intentionally never translated.
+   --------------------------------------------------------- */
+const I18N = {
+  en: {
+    welcome: "Welcome Back!",
+    tagline: "Communication Without Barriers.",
+    description: "Reconnect with a smarter and more inclusive way of communication.",
+    signIn: "Sign In",
+    subtitle: "Welcome back! Please enter your details.",
+    emailLabel: "Email Address",
+    emailPh: "Enter your registered email",
+    passwordLabel: "Password",
+    passwordPh: "Enter your password",
+    remember: "Remember Me",
+    forgot: "Forgot Password?",
+    loginBtn: `LOGIN TO ${BRAND}`,
+    noAccount: "Don't have an account?",
+    createAccount: "Create Account",
+    privacy: "Privacy Policy",
+    terms: "Terms and Conditions",
+    errEmailEmpty: "Email address is required.",
+    errEmailFormat: "Please enter a valid email address.",
+    errPasswordEmpty: "Password is required.",
+    tSuccessTitle: "Login successful",
+    tSuccessMsg: `Welcome to ${BRAND}. Redirecting to your dashboard…`,
+    tErrorTitle: "Login failed",
+    tGuestErrorTitle: "Guest mode unavailable",
+    tGuestDesktopOnly: "Could not connect to MindMatrix. Check that the local web server is running.",
+    tGuestFailed: "Could not continue as guest. Please try again.",
+    tConfigTitle: "Backend setup required",
+    tConfigMsg: "Could not connect to MindMatrix. Check that the local web server is running.",
+    tBridgeConnectionMsg: "Could not connect to MindMatrix. Check that the local web server is running.",
+    tFixTitle: "Please check your details",
+    tFixMsg: "Fix the highlighted fields and try again.",
+    tResetTitle: "Reset email sent",
+    tResetMsg: "If an account exists for this email, a password reset link is on its way.",
+    tResetNeedEmail: "Enter your registered email first, then click Forgot Password.",
+    eInvalidCred: "Incorrect email or password. Please try again.",
+    eTooMany: "Too many attempts. Please wait a moment or reset your password.",
+    eNetwork: "Network error. Check your internet connection.",
+    eDisabled: "This account has been disabled. Contact support.",
+    eGeneric: "Something went wrong. Please try again.",
+    close: "Close",
+  },
+  hi: {
+    welcome: "वापसी पर स्वागत है!",
+    tagline: "बिना बाधाओं के संवाद।",
+    description: "अधिक स्मार्ट और समावेशी संवाद के साथ फिर से जुड़ें।",
+    signIn: "साइन इन",
+    subtitle: "वापसी पर स्वागत है! कृपया अपना विवरण दर्ज करें।",
+    emailLabel: "ईमेल पता",
+    emailPh: "अपना पंजीकृत ईमेल दर्ज करें",
+    passwordLabel: "पासवर्ड",
+    passwordPh: "अपना पासवर्ड दर्ज करें",
+    remember: "मुझे याद रखें",
+    forgot: "पासवर्ड भूल गए?",
+    loginBtn: `${BRAND} में लॉगिन करें`,
+    noAccount: "खाता नहीं है?",
+    createAccount: "खाता बनाएँ",
+    privacy: "गोपनीयता नीति",
+    terms: "नियम और शर्तें",
+    errEmailEmpty: "ईमेल पता आवश्यक है।",
+    errEmailFormat: "कृपया मान्य ईमेल पता दर्ज करें।",
+    errPasswordEmpty: "पासवर्ड आवश्यक है।",
+    tSuccessTitle: "लॉगिन सफल",
+    tSuccessMsg: `${BRAND} में आपका स्वागत है। डैशबोर्ड पर भेजा जा रहा है…`,
+    tErrorTitle: "लॉगिन विफल",
+    // REVIEW: Hindi phrasing should be checked by a native speaker.
+    tGuestErrorTitle: "अतिथि मोड उपलब्ध नहीं है",
+    tGuestDesktopOnly: "MindMatrix से कनेक्ट नहीं हो सका। जांचें कि स्थानीय वेब सर्वर चल रहा है।",
+    tGuestFailed: "अतिथि के रूप में जारी नहीं रख सके। कृपया फिर से प्रयास करें।",
+    tConfigTitle: "बैकएंड सेटअप आवश्यक",
+    tConfigMsg: "MindMatrix से कनेक्ट नहीं हो सका। जांचें कि स्थानीय वेब सर्वर चल रहा है।",
+    tBridgeConnectionMsg: "MindMatrix से कनेक्ट नहीं हो सका। जांचें कि स्थानीय वेब सर्वर चल रहा है।",
+    tFixTitle: "कृपया अपना विवरण जाँचें",
+    tFixMsg: "चिह्नित फ़ील्ड ठीक करके फिर प्रयास करें।",
+    tResetTitle: "रीसेट ईमेल भेजा गया",
+    tResetMsg: "यदि इस ईमेल का खाता मौजूद है, तो पासवर्ड रीसेट लिंक भेजा जा रहा है।",
+    tResetNeedEmail: "पहले अपना पंजीकृत ईमेल दर्ज करें, फिर 'पासवर्ड भूल गए?' पर क्लिक करें।",
+    eInvalidCred: "ईमेल या पासवर्ड गलत है। कृपया फिर प्रयास करें।",
+    eTooMany: "बहुत अधिक प्रयास। कृपया कुछ देर रुकें या पासवर्ड रीसेट करें।",
+    eNetwork: "नेटवर्क त्रुटि। अपना इंटरनेट कनेक्शन जाँचें।",
+    eDisabled: "यह खाता अक्षम कर दिया गया है। सहायता से संपर्क करें।",
+    eGeneric: "कुछ गलत हो गया। कृपया फिर प्रयास करें।",
+    close: "बंद करें",
+  },
+  mr: {
+    welcome: "पुन्हा स्वागत आहे!",
+    tagline: "अडथळ्यांशिवाय संवाद.",
+    description: "अधिक स्मार्ट आणि सर्वसमावेशक संवादाशी पुन्हा जोडले जा.",
+    signIn: "साइन इन",
+    subtitle: "पुन्हा स्वागत आहे! कृपया तुमचे तपशील प्रविष्ट करा.",
+    emailLabel: "ईमेल पत्ता",
+    emailPh: "तुमचा नोंदणीकृत ईमेल टाका",
+    passwordLabel: "पासवर्ड",
+    passwordPh: "तुमचा पासवर्ड टाका",
+    remember: "मला लक्षात ठेवा",
+    forgot: "पासवर्ड विसरलात?",
+    loginBtn: `${BRAND} मध्ये लॉगिन करा`,
+    noAccount: "खाते नाही?",
+    createAccount: "खाते तयार करा",
+    privacy: "गोपनीयता धोरण",
+    terms: "अटी व शर्ती",
+    errEmailEmpty: "ईमेल पत्ता आवश्यक आहे.",
+    errEmailFormat: "कृपया वैध ईमेल पत्ता टाका.",
+    errPasswordEmpty: "पासवर्ड आवश्यक आहे.",
+    tSuccessTitle: "लॉगिन यशस्वी",
+    tSuccessMsg: `${BRAND} मध्ये तुमचे स्वागत आहे. डॅशबोर्डकडे नेत आहोत…`,
+    tErrorTitle: "लॉगिन अयशस्वी",
+    // REVIEW: Marathi phrasing should be checked by a native speaker.
+    tGuestErrorTitle: "अतिथी मोड उपलब्ध नाही",
+    tGuestDesktopOnly: "MindMatrix शी कनेक्ट होऊ शकले नाही. स्थानिक वेब सर्व्हर चालू आहे का ते तपासा.",
+    tGuestFailed: "अतिथी म्हणून पुढे जाता आले नाही. कृपया पुन्हा प्रयत्न करा.",
+    tConfigTitle: "बॅकएंड सेटअप आवश्यक",
+    tConfigMsg: "MindMatrix शी कनेक्ट होऊ शकले नाही. स्थानिक वेब सर्व्हर चालू आहे का ते तपासा.",
+    tBridgeConnectionMsg: "MindMatrix शी कनेक्ट होऊ शकले नाही. स्थानिक वेब सर्व्हर चालू आहे का ते तपासा.",
+    tFixTitle: "कृपया तुमचे तपशील तपासा",
+    tFixMsg: "चिन्हांकित फील्ड दुरुस्त करून पुन्हा प्रयत्न करा.",
+    tResetTitle: "रीसेट ईमेल पाठवला",
+    tResetMsg: "या ईमेलसाठी खाते असल्यास, पासवर्ड रीसेट लिंक पाठवली जात आहे.",
+    tResetNeedEmail: "आधी तुमचा नोंदणीकृत ईमेल टाका, नंतर 'पासवर्ड विसरलात?' वर क्लिक करा.",
+    eInvalidCred: "ईमेल किंवा पासवर्ड चुकीचा आहे. कृपया पुन्हा प्रयत्न करा.",
+    eTooMany: "खूप प्रयत्न झाले. थोडा वेळ थांबा किंवा पासवर्ड रीसेट करा.",
+    eNetwork: "नेटवर्क त्रुटी. तुमचे इंटरनेट कनेक्शन तपासा.",
+    eDisabled: "हे खाते अक्षम केले आहे. सपोर्टशी संपर्क साधा.",
+    eGeneric: "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.",
+    close: "बंद करा",
+  },
+};
+
+const LEGAL = {
+  privacy: {
+    title: "Privacy Policy",
+    body: [
+      `${BRAND} stores your account locally and protects your password with Argon2 hashing.`,
+      "Passwords are never stored in your browser or on our servers in readable form.",
+      "Camera and sign-language data, if used inside the application, is processed only to provide translation features.",
+      "You can request deletion of your account and data at any time by contacting support.",
+    ],
+  },
+  terms: {
+    title: "Terms and Conditions",
+    body: [
+      `By signing in to ${BRAND} you agree to use the platform lawfully and respectfully.`,
+      "You are responsible for keeping your login credentials confidential.",
+      "Translations are provided to assist communication and should not be relied upon for medical, legal or emergency decisions.",
+      "We may update these terms; continued use means you accept the updated terms.",
+    ],
+  },
+};
+
+let lang = "en";
+const t = (key) => I18N[lang][key] ?? I18N.en[key] ?? key;
+
+function applyLanguage(code) {
+  lang = I18N[code] ? code : "en";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => (el.placeholder = t(el.dataset.i18nPlaceholder)));
+  $("#legalClose").textContent = t("close");
+  // Re-render any visible validation messages in the new language
+  [emailField, passwordField].forEach((f) => {
+    const key = f.dataset.errKey;
+    if (key) setError(f, key);
+  });
+  try { localStorage.setItem("mmsb_lang", lang); } catch (_) { /* ignore */ }
+}
+
+/* ---------------------------------------------------------
+   4. TOAST NOTIFICATIONS
+   --------------------------------------------------------- */
+function toast(type, title, message, duration = 4800) {
+  const icons = { success: "✓", error: "!", info: "i" };
+  const el = document.createElement("div");
+  el.className = `toast ${type}`;
+  el.setAttribute("role", type === "error" ? "alert" : "status");
+
+  const icon = document.createElement("div");
+  icon.className = "t-icon";
+  icon.textContent = icons[type] || "i";
+
+  const body = document.createElement("div");
+  body.className = "t-body";
+  const strong = document.createElement("strong");
+  strong.textContent = `${title}`;
+  const span = document.createElement("span");
+  span.textContent = message;
+  body.append(strong, span);
+
+  const close = document.createElement("button");
+  close.className = "t-close";
+  close.setAttribute("aria-label", "Dismiss notification");
+  close.textContent = "×";
+
+  const bar = document.createElement("div");
+  bar.className = "t-bar";
+
+el.append(icon, body, close, bar);
+  toasts.appendChild(el);
+
+  const remove = () => {
+    el.classList.add("out");
+    setTimeout(() => el.remove(), 350);
+  };
+  close.addEventListener("click", remove);
+  setTimeout(remove, duration);
+}
+
+/* ---------------------------------------------------------
+   5. VALIDATION
+   --------------------------------------------------------- */
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function setError(field, key) {
+  const msgEl = field.querySelector(".error");
+  field.dataset.errKey = key;
+  field.classList.add("invalid");
+  field.classList.remove("valid");
+  msgEl.textContent = t(key);
+  msgEl.classList.add("show");
+  field.querySelector("input").setAttribute("aria-invalid", "true");
+}
+
+function clearError(field, markValid = false) {
+  const msgEl = field.querySelector(".error");
+  delete field.dataset.errKey;
+  field.classList.remove("invalid");
+  field.classList.toggle("valid", markValid);
+  msgEl.classList.remove("show");
+  field.querySelector("input").removeAttribute("aria-invalid");
+}
+
+function validateEmail() {
+  const value = emailInput.value.trim();
+  if (!value) { setError(emailField, "errEmailEmpty"); return false; }
+  if (!EMAIL_RE.test(value)) { setError(emailField, "errEmailFormat"); return false; }
+  clearError(emailField, true);
+  return true;
+}
+
+function validatePassword() {
+  if (!passwordInput.value) { setError(passwordField, "errPasswordEmpty"); return false; }
+  clearError(passwordField, true);
+  return true;
+}
+
+emailInput.addEventListener("blur", validateEmail);
+passwordInput.addEventListener("blur", validatePassword);
+emailInput.addEventListener("input", () => emailField.classList.contains("invalid") && validateEmail());
+passwordInput.addEventListener("input", () => passwordField.classList.contains("invalid") && validatePassword());
+
+/* ---------------------------------------------------------
+   6. PASSWORD VISIBILITY
+   --------------------------------------------------------- */
+toggleBtn.addEventListener("click", () => {
+  const show = passwordInput.type === "password";
+  passwordInput.type = show ? "text" : "password";
+  toggleBtn.setAttribute("aria-pressed", String(show));
+  toggleBtn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  passwordInput.focus();
+});
+
+/* ---------------------------------------------------------
+   7. LOCAL AUTH ERROR MAPPING
+   --------------------------------------------------------- */
+function authErrorMessage(result) {
+  if (result?.error?.code === "TOO_MANY_ATTEMPTS") return t("eTooMany");
+  if (["NETWORK_ERROR", "TIMEOUT"].includes(result?.error?.code)) {
+    return t("tBridgeConnectionMsg");
+  }
+  return t("eInvalidCred");
+}
+
+function setLoading(on) {
+  loginBtn.disabled = on;
+  loginBtn.classList.toggle("loading", on);
+  loginBtn.setAttribute("aria-busy", String(on));
+}
+
+function shakeCard() {
+  card.classList.remove("shake");
+
+  card.classList.add("shake");
+}
+
+/* ---------------------------------------------------------
+   8. LOGIN
+   --------------------------------------------------------- */
+let redirecting = false;
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const okEmail = validateEmail();
+  const okPass = validatePassword();
+  if (!okEmail || !okPass) {
+    shakeCard();
+    (okEmail ? passwordInput : emailInput).focus();
+    return;
+  }
+
+  setLoading(true);
+  try {
+    const result = await loginUser(emailInput.value.trim(), passwordInput.value);
+    if (!result.ok) {
+      setLoading(false);
+      shakeCard();
+      toast("error", t("tErrorTitle"), authErrorMessage(result));
+      return;
+    }
+    if (rememberBox.checked) {
+      try { localStorage.setItem("mmsb_remember_email", emailInput.value.trim()); } catch (_) {}
+    } else {
+      try { localStorage.removeItem("mmsb_remember_email"); } catch (_) {}
+    }
+    redirecting = true;
+    passwordInput.value = "";
+    const profileResult = await getProfile();
+    const profile = profileResult.ok ? profileResult.data : null;
+    toast("success", t("tSuccessTitle"), t("tSuccessMsg"), 2600);
+    const destination = !profile || profile.onboardingStep === "disability"
+      ? "disability"
+      : profile.onboardingStep === "language"
+        ? "language"
+        : "dashboard";
+    setTimeout(() => navigate(destination), 1400);
+  } catch (err) {
+    setLoading(false);
+    shakeCard();
+    toast("error", t("tErrorTitle"), t("eGeneric"));
+  }
+});
+
+/* ---------------------------------------------------------
+   9. FORGOT PASSWORD
+   --------------------------------------------------------- */
+forgotLink.addEventListener("click", async (e) => {
+  e.preventDefault();
+  toast(
+    "info",
+    t("forgot"),
+    "Password reset is not available offline. Create a new account or continue as guest.",
+    6000
+  );
+});
+
+/* ---------------------------------------------------------
+   10. ALREADY SIGNED IN (Remember Me)
+   --------------------------------------------------------- */
+try {
+  const rememberedEmail = localStorage.getItem("mmsb_remember_email");
+  if (rememberedEmail) {
+    emailInput.value = rememberedEmail;
+    rememberBox.checked = true;
+  }
+} catch (_) {}
+
+if (new URLSearchParams(location.search).get("session") === "expired") {
+  toast("info", "Session expired", "Sign in again to continue.", 6000);
+}
+
+function setGuestLoading(loading) {
+  guestBtn.disabled = loading;
+  guestBtn.classList.toggle("loading", loading);
+  guestBtn.setAttribute("aria-busy", String(loading));
+}
+
+async function handleContinueAsGuest(event) {
+  event.preventDefault();
+  if (guestBtn.disabled) return;
+
+  setGuestLoading(true);
+  let navigating = false;
+  try {
+    const result = await continueAsGuest();
+    if (!result.ok) {
+      console.error("event=continue_as_guest exception_type=BackendRequestError");
+      toast("error", t("tGuestErrorTitle"), t("tGuestFailed"));
+      return;
+    }
+
+    const profile = await loadSession();
+    if (!profile) {
+      console.error("event=continue_as_guest exception_type=ProfileLoadError");
+      toast("error", t("tGuestErrorTitle"), t("tGuestFailed"));
+      return;
+    }
+
+    redirecting = true;
+    navigating = true;
+    toast("success", "Guest session", "Continuing without an account.", 1800);
+    setTimeout(
+      () => navigate(profile.onboardingStep === "complete" ? "dashboard" : "disability"),
+      900,
+    );
+  } catch (error) {
+    console.error(
+      `event=continue_as_guest exception_type=${error?.name || "Error"}`,
+    );
+    toast("error", t("tGuestErrorTitle"), t("tGuestFailed"));
+  } finally {
+    if (!navigating) setGuestLoading(false);
+  }
+}
+
+function bindGuestControl() {
+  guestBtn.addEventListener("click", handleContinueAsGuest);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bindGuestControl, { once: true });
+} else {
+  bindGuestControl();
+}
+
+redirectLoggedInUser();
+
+/* ---------------------------------------------------------
+   12. LEGAL DIALOG
+   --------------------------------------------------------- */
+const dialog = $("#legalDialog");
+document.querySelectorAll("[data-modal]").forEach((a) => {
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    const doc = LEGAL[a.dataset.modal];
+    $("#legalTitle").textContent = `${doc.title} – ${BRAND}`;
+    const wrap = $("#legalText");
+    wrap.replaceChildren(...doc.body.map((txt) => Object.assign(document.createElement("p"), { textContent: txt })));
+    dialog.showModal();
+  });
+});
+$("#legalClose").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+
+</script>
+
+</body>
+</html>

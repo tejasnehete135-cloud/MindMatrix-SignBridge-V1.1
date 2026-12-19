@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Communication | MINDMATRIX SIGNBRIDGE AI</title>
+  <link rel="preload" href="./assets/cloud-assistant.svg" as="image" />
+  <link rel="stylesheet" href="./css/accessibility.css" />
+  
+  <style>
+/* MINDMATRIX SIGNBRIDGE AI – Page 4: Live dashboard. */
+/* Shared design tokens are loaded from css/design-tokens.css. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg-0);min-height:100vh;overflow-x:hidden;position:relative;font-size:calc(1rem*var(--ts))}
+svg{display:block}button,select,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.hc :focus-visible,.hc .card,.hc .chip{outline-width:3px}.hc .card{border-width:2px}
+code{background:rgba(255,255,255,.12);padding:1px 6px;border-radius:6px}
+
+/* Background (same as pages 1-3) */
+.bg-gradient{position:fixed;inset:0;z-index:0;background:linear-gradient(120deg,var(--bg-0),var(--bg-1),#1a1247,var(--bg-2),var(--bg-0));background-size:400% 400%;}
+
+.orb{position:fixed;border-radius:50%;z-index:0;filter:blur(70px);pointer-events:none}
+.orb-1{width:460px;height:460px;background:var(--cyan);top:-140px;left:-120px;opacity:.28;}
+.orb-2{width:520px;height:520px;background:var(--violet);bottom:-200px;right:-140px;opacity:.32;}
+.orb-3{width:260px;height:260px;background:#3b82f6;top:45%;left:30%;opacity:.16;}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px clamp(14px,3vw,36px);background:var(--card-bg);border-bottom:1px solid var(--card-border);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%)}
+.top-left,.top-right{display:flex;align-items:center;gap:14px}
+.logo-text{display:flex;flex-direction:column;line-height:1.1}.brand-sub{color:#f5f2ff;font-weight:600}.logo-text small{color:#aaa4c2;font-size:.58rem;font-weight:700;letter-spacing:.12em;margin-top:4px;text-transform:uppercase}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo-mark{width:40px;height:40px;padding:4px;flex:none;border-radius:9px;background:#142b50;box-shadow:0 7px 18px rgba(20,48,89,.3)}
+
+.logo-name{font-family:var(--font-head);font-weight:700;font-size:.98rem;letter-spacing:-.025em;color:#f5f2ff;white-space:nowrap}
+.brand-main{color:inherit}
+.icon-btn{width:36px;height:36px;display:grid;place-items:center;cursor:pointer;background:var(--input-bg);border:1px solid var(--input-border);border-radius:50%;}
+.icon-btn svg,.card-head h2 svg,.overlay svg,.settings-btn svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn:hover{transform:rotate(18deg);border-color:var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.4)}
+.i-sun{display:none}[data-theme="light"] .i-sun{display:block}[data-theme="light"] .i-moon{display:none}
+.profile{position:relative}
+.avatar-btn{width:40px;height:40px;border-radius:50%;border:2px solid transparent;background:linear-gradient(var(--bg-1),var(--bg-1)) padding-box,var(--grad) border-box;color:var(--text);font:700 .95rem var(--font-head);cursor:pointer;}
+.avatar-btn:hover{box-shadow:0 0 16px rgba(34,211,238,.5)}
+.menu{position:absolute;right:0;top:calc(100% + 10px);min-width:230px;padding:8px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:var(--shadow);transform-origin:top right;}
+.menu[hidden]{display:none}
+
+.menu-head{padding:8px 12px 10px;border-bottom:1px solid var(--card-border);margin-bottom:6px;display:flex;flex-direction:column;overflow:hidden}
+.menu-head small{color:var(--text-dim);overflow:hidden;text-overflow:ellipsis}
+.menu button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:none;border-radius:12px;cursor:pointer;font-size:.9rem}
+.menu button:hover{background:rgba(34,211,238,.12)}.menu .danger{color:var(--danger)}
+
+/* Layout */
+.dash{position:relative;z-index:2;max-width:1400px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 90px;display:flex;flex-direction:column;gap:16px}
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.chip{padding:10px 14px;border-radius:14px;background:var(--card-bg);border:1px solid var(--card-border);display:flex;flex-direction:column;gap:2px;min-width:0}
+.chip span{font-size:.7rem;color:var(--text-dim)}.chip b{font:600 .88rem var(--font-head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.side{display:flex;flex-direction:column;gap:18px;position:relative}
+.side::before{content:"";position:absolute;left:50%;top:20px;bottom:20px;width:2px;background:var(--grad);opacity:.25;z-index:-1}
+.card{position:relative;padding:clamp(16px,2vw,24px);background:var(--card-bg);border:1px solid var(--card-border);border-radius:24px;backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:var(--shadow);}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(34,211,238,.7),transparent 35%,transparent 65%,rgba(139,92,246,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.8}
+
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-head h2{font:700 1rem var(--font-head);letter-spacing:.06em;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--text),var(--cyan) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card-head h2 svg{width:22px;height:22px;stroke:var(--cyan)}
+.sub{color:var(--text-dim);font-size:.82rem;margin-top:4px;line-height:1.5}
+
+/* Camera */
+.viewport{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#02040f;border:1.5px solid var(--input-border);}
+.viewport[data-state="connecting"]{border-color:var(--violet)}
+.viewport video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:0;}
+.viewport[data-state="on"] video{opacity:1}
+.stage3-notice{position:absolute;z-index:7;inset:auto 12px 12px;padding:12px;border:1px solid var(--card-border);border-radius:12px;background:var(--card-bg);color:var(--text);text-align:center;line-height:1.45}
+#landmarkCanvas{position:absolute;z-index:5;inset:0;width:100%;height:100%;pointer-events:none}
+.fullscreen-btn{position:absolute;z-index:6;top:12px;right:12px;width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(130,160,255,.35);border-radius:12px;background:rgba(7,12,35,.78);color:#e8ecff;cursor:pointer;backdrop-filter:blur(10px);}
+.fullscreen-btn:hover{border-color:var(--cyan);transform:scale(1.05)}.fullscreen-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.viewport:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;background:#02040f}.viewport:fullscreen video{object-fit:contain}
+.viewport:fullscreen .fullscreen-btn{top:20px;right:20px}
+.frame-guide{position:absolute;inset:9% 14%;border:2px dashed rgba(34,211,238,.55);border-radius:20px;opacity:0;pointer-events:none}
+.viewport[data-state="on"] .frame-guide{opacity:1}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;color:var(--text-dim);}
+.cam-avatar{height:clamp(110px,55%,240px);aspect-ratio:300/380;flex:none;filter:drop-shadow(0 16px 24px rgba(0,0,0,.4))}.cam-avatar .avatar{width:100%;height:100%}
+
+.viewport[data-state="on"] .overlay{opacity:0;pointer-events:none}
+
+.live-dot{display:inline-flex;align-items:center;gap:7px;font:700 .72rem var(--font-head);letter-spacing:.1em;color:#ff7b95}
+.live-dot[hidden]{display:none}
+.live-dot i{width:9px;height:9px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 10px #ff4d6d;}
+.cam-head-tools{display:flex;align-items:center;gap:12px}.hand-indicator{display:inline-flex;align-items:center;gap:7px;color:var(--text-dim);font-size:.72rem;font-weight:600;white-space:nowrap}.hand-indicator i{width:9px;height:9px;border-radius:50%;background:#737b96;box-shadow:0 0 0 3px rgba(115,123,150,.12);}.hand-indicator[data-state="loading"] i{background:#f4b942;box-shadow:0 0 0 3px rgba(244,185,66,.15)}.hand-indicator[data-state="detected"]{color:#6ee7b7}.hand-indicator[data-state="detected"] i{background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.18),0 0 12px rgba(52,211,153,.7)}.hand-indicator[data-state="unavailable"] i{background:#f4b942;box-shadow:0 0 0 3px rgba(244,185,66,.15)}
+.hint{margin:12px 0;color:var(--text-dim);font-size:.86rem;line-height:1.55}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* Buttons (same as pages 1-3) */
+.btn-primary{position:relative;overflow:hidden;flex:1;min-width:140px;min-height:48px;padding:12px 20px;border:0;border-radius:16px;cursor:pointer;color:#fff;font:700 .82rem var(--font-head);letter-spacing:.08em;background:linear-gradient(120deg,#0e9bb5,#4a76e8 50%,#7c4ddb);background-size:200% 100%;box-shadow:0 10px 28px rgba(79,140,255,.35);}
+.btn-primary:hover:not(:disabled){transform:translateY(-2px);background-position:100% 0;box-shadow:0 0 0 1px rgba(34,211,238,.5),0 14px 40px rgba(34,211,238,.5)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-back{min-height:48px;padding:12px 20px;border-radius:16px;cursor:pointer;font:700 .82rem var(--font-head);letter-spacing:.08em;background:transparent;border:1.5px solid var(--input-border);}
+.btn-back:hover:not(:disabled){border-color:var(--cyan);box-shadow:0 0 18px rgba(34,211,238,.3);background:rgba(34,211,238,.07)}
+.btn-back:disabled{opacity:.5;cursor:not-allowed}
+.chip-btn{padding:7px 14px;border-radius:999px;cursor:pointer;font:600 .78rem var(--font-body);background:var(--input-bg);border:1px solid var(--input-border);}
+.chip-btn:hover{border-color:var(--cyan);box-shadow:0 0 12px rgba(34,211,238,.35)}.chip-btn:active{transform:scale(.96)}
+.chip-btn[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+.mini-actions{display:flex;gap:8px}.mini-actions.wrap{flex-wrap:wrap;margin-top:12px}
+.quick-phrases{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 4px}.quick-phrases-label{font-size:.72rem;color:var(--text-dim);font-weight:600;margin-right:2px}
+.quick-phrase{padding:7px 11px;border-radius:999px;cursor:pointer;font:600 .76rem var(--font-body);color:var(--text);background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.38);}.quick-phrase:hover{border-color:var(--violet);background:rgba(139,92,246,.2)}.quick-phrase:active{transform:scale(.97)}
+.phrase-item{display:inline-flex;align-items:center;gap:4px}.phrase-delete{padding:4px 8px}
+.ai-source{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.76rem}
+.ai-tag{padding:3px 8px;border-radius:999px;background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.45);color:var(--violet-soft);font-weight:700}
+.communication-tools{display:grid;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--card-border)}
+.communication-tools h3{font:600 .85rem var(--font-head);color:var(--text-dim)}
+.phrase-form,.typed-speech{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.phrase-form input,.typed-speech input,.llm-url{min-width:0;min-height:40px;padding:8px 11px;border-radius:12px;background:var(--input-bg);border:1px solid var(--input-border)}
+.phrase-form input,.typed-speech input{flex:1}
+.phrase-form select,.typed-speech select{min-height:40px;padding:0 10px;border-radius:12px;background:var(--input-bg);border:1px solid var(--input-border)}
+.emergency-btn{border-color:rgba(255,107,138,.7);color:#ffb4c3}
+.emergency-btn:hover{border-color:var(--danger);box-shadow:0 0 16px rgba(255,107,138,.4)}
+.caption-overlay{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(2,4,15,.96);color:var(--text)}
+.caption-overlay[hidden]{display:none}
+.caption-overlay section{width:min(1100px,100%);text-align:center}
+.caption-overlay p{font:800 calc(3rem * var(--ts))/1.3 var(--font-head);overflow-wrap:anywhere}
+.caption-overlay button{position:absolute;top:18px;right:18px}
+.ai-source [hidden]{display:none}
+body.emergency-flash::after{content:"";position:fixed;inset:0;z-index:55;pointer-events:none;border:12px solid var(--danger);background:rgba(255,65,100,.18);}
+
+
+/* Signs */
+.latest{display:flex;align-items:baseline;gap:12px;padding:10px 14px;border-radius:14px;background:var(--input-bg);border:1px solid var(--input-border);margin-bottom:10px}
+.latest-label{font-size:.72rem;color:var(--text-dim)}
+.latest strong{font:800 1.7rem var(--font-head);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.latest strong.pop{}
+
+.signs{list-style:none;display:flex;flex-wrap:wrap;gap:8px;max-height:150px;overflow:auto;min-height:44px}
+.signs li{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font:600 .85rem var(--font-head);background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.4);}
+.signs li small{font:500 .68rem var(--font-body);color:var(--text-dim)}
+.signs li .tag{font-size:.62rem;padding:1px 6px;border-radius:6px;background:rgba(255,190,70,.2);color:#ffd58a}
+.signs li.empty{background:none;border:0;color:var(--text-dim);font:400 .9rem var(--font-body);}
+
+.demo{margin-top:12px;padding:10px 12px;border-radius:14px;border:1px dashed rgba(255,190,70,.55);font-size:.8rem;color:var(--text-dim)}
+.demo b{color:#ffd58a}.demo-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* Sentence */
+.sentence{min-height:70px;padding:14px 16px;border-radius:16px;background:var(--input-bg);border:1px solid var(--input-border);font:600 1.35em/1.5 var(--font-head)}
+.sentence.upd{}
+body.sentence-display-only #sentenceCard .card-head .sub,
+body.sentence-display-only #sentenceCard #sentenceStatusBadge,
+body.sentence-display-only #sentenceCard .recognized-input,
+body.sentence-display-only #sentenceCard #sentenceEdit,
+body.sentence-display-only #sentenceCard #sentenceProcessing,
+body.sentence-display-only #sentenceCard #sentenceSource,
+body.sentence-display-only #sentenceCard > .mini-actions,
+body.sentence-display-only #sentenceCard #speechAccessHint,
+body.sentence-display-only #sentenceCard #communicationTools{display:none!important}
+
+.placeholder{color:var(--text-dim);font:400 .9rem var(--font-body)}
+#sentenceEdit{width:100%;padding:12px 14px;border-radius:16px;resize:vertical;background:var(--input-bg);border:1px solid var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.18);outline:none;font-size:1.1em}
+#sentenceEdit[hidden]{display:none}
+.note{margin-top:8px;font-size:.76rem;color:var(--text-dim);line-height:1.5}
+
+/* Settings */
+.settings-btn{position:fixed;left:16px;bottom:16px;z-index:25;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;cursor:pointer;font:600 .85rem var(--font-head);background:var(--card-bg);border:1px solid var(--card-border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow);}
+.settings-btn svg{width:18px;height:18px;stroke:var(--cyan);}
+.settings-btn:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(34,211,238,.4)}.settings-btn:hover svg{transform:rotate(90deg)}
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(2,4,15,.55);}
+.scrim[hidden]{display:none}
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:31;width:min(400px,100vw);display:flex;flex-direction:column;background:var(--card-bg);backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);border-right:1px solid var(--card-border);box-shadow:var(--shadow);transform:translateX(-105%);visibility:hidden;}
+[data-theme="dark"] .drawer{background:rgba(10,16,44,.92)}[data-theme="light"] .drawer{background:rgba(245,248,255,.95)}
+.drawer.open{transform:none;visibility:visible;}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--card-border)}
+.drawer-head h2{font:700 1.1rem var(--font-head)}
+.drawer-body{overflow:auto;padding:14px 20px 30px;display:flex;flex-direction:column;gap:16px}
+fieldset{border:1px solid var(--input-border);border-radius:16px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+legend{padding:0 8px;font:600 .82rem var(--font-head);color:var(--cyan)}
+fieldset label{font-size:.82rem;color:var(--text-dim)}.static{font-weight:600}
+fieldset select{min-height:42px;padding:0 12px;border-radius:12px;background:var(--input-bg);border:1px solid var(--input-border)}
+fieldset select option{color:#111}fieldset input[type=range]{accent-color:var(--cyan)}
+label.check{display:flex;gap:10px;align-items:center;color:var(--text);cursor:pointer}
+label.check[hidden]{display:none}
+
+/* Toasts (same as pages 1-3) */
+.toasts{position:fixed;top:70px;right:16px;z-index:50;display:flex;flex-direction:column;gap:10px;width:min(380px,calc(100vw - 32px))}
+.toast{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border-radius:16px;background:rgba(12,18,50,.94);color:#eef1ff;border:1px solid rgba(34,211,238,.55);backdrop-filter:blur(14px);box-shadow:0 16px 40px rgba(0,0,0,.4);font-size:.86rem;line-height:1.45}
+.toast.error{border-color:rgba(255,107,138,.55)}.toast.success{border-color:rgba(52,211,153,.55)}
+.toast strong{display:block;font-family:var(--font-head);font-size:.88rem}
+.toast.out{}
+
+
+/* Responsive: camera first, signs second, sentence third on small screens */
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.side::before{display:none}.status{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.status{grid-template-columns:repeat(2,1fr)}.logo-name{font-family:var(--font-head);font-weight:700;font-size:.98rem;letter-spacing:-.025em;color:#f5f2ff;white-space:nowrap}.settings-btn span{display:none}.settings-btn{padding:12px}.btn-primary,.btn-back{flex:1 1 100%}.dash{padding-bottom:80px}}
+.rm *,.rm *::before,.rm *::after{}
+
+
+/* ---- Shared AI avatar (identical to pages 1-3) ---- */
+/* ---------- Shared AI avatar (identical on login + disability pages) ---------- */
+@property --av-sway { syntax: "<number>"; inherits: true; initial-value: 0.5; }
+@property --av-wob  { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.avatar { --av-sway: 0.5; --av-wob: 0;  }
+.avatar[data-state="listening"] { --av-sway: 1.8; }
+.avatar[data-state="explaining"] { --av-wob: 7; }
+
+.avatar .av-breath { transform-origin: 150px 386px;  }
+
+
+.avatar .av-pulse {  }
+
+
+/* Head: state pose (transitioned) + idle/listening sway (animated) */
+.avatar .av-head { transform-origin: 150px 214px;  }
+.avatar .av-headfx { transform-origin: 150px 214px;  }
+
+.avatar[data-state="welcome"] .av-head { transform: translateY(3px) rotate(2.5deg); }
+.avatar[data-state="thinking"] .av-head { transform: translateY(-2px) rotate(-4deg); }
+.avatar[data-state="listening"] .av-head { transform: rotate(-4deg); }
+
+/* Eyes */
+.avatar .av-eyes { transform-origin: 150px 152px;  scale: 1;  }
+
+.avatar[data-state="listening"] .av-eyes { scale: 1.05; }
+.avatar .av-gaze {  }
+.avatar[data-state="thinking"] .av-gaze { transform: translate(3px, -4.5px); }
+.avatar[data-state="welcome"] .av-gaze { transform: translate(0, 1px); }
+
+/* Brows */
+.avatar .av-brow {  }
+.avatar .av-browL { transform-origin: 122px 130px; }
+.avatar .av-browR { transform-origin: 178px 130px; }
+.avatar[data-state="welcome"] .av-brow { transform: translateY(-1.5px); }
+.avatar[data-state="explaining"] .av-brow { transform: translateY(-1px); }
+.avatar[data-state="listening"] .av-brow { transform: translateY(-2.5px); }
+.avatar[data-state="thinking"] .av-browL { transform: translateY(1px) rotate(3deg); }
+.avatar[data-state="thinking"] .av-browR { transform: translateY(-5px) rotate(-6deg); }
+
+/* Mouth */
+.avatar .av-m {  }
+.avatar .av-m-open, .avatar .av-m-hmm { opacity: 0; }
+.avatar[data-state="explaining"] .av-m-smile { opacity: 0; }
+.avatar[data-state="explaining"] .av-m-open { opacity: 1; }
+.avatar[data-state="thinking"] .av-m-smile { opacity: 0; }
+.avatar[data-state="thinking"] .av-m-hmm { opacity: 1; }
+.avatar .av-talk { transform-origin: 150px 186px;  }
+
+
+/* Arms: shoulder -> elbow -> wrist, each joint rotates smoothly */
+.avatar .av-ul { transform-origin: 84px 268px; transform: rotate(5deg); }
+.avatar .av-fa { transform-origin: 84px 320px; }
+.avatar .av-hand { transform-origin: 84px 366px; opacity: 0; }
+.avatar .av-ul, .avatar .av-fa, .avatar .av-hand {  }
+.avatar .av-fwob { transform-origin: 84px 320px;  }
+.avatar .av-armR .av-fwob {  }
+
+
+/* Welcome: Namaste */
+.avatar[data-state="welcome"] .av-ul { transform: rotate(-20.6deg); }
+.avatar[data-state="welcome"] .av-fa { transform: rotate(-87.2deg); }
+.avatar[data-state="welcome"] .av-hand { transform: rotate(-72.2deg); opacity: 1; }
+
+/* Explaining: open hands at chest height */
+.avatar[data-state="explaining"] .av-ul { transform: rotate(8deg); }
+.avatar[data-state="explaining"] .av-fa { transform: rotate(-133deg); }
+.avatar[data-state="explaining"] .av-hand { transform: rotate(-15deg); opacity: 1; }
+
+/* Thinking: viewer-right hand rests near the chin */
+.avatar[data-state="thinking"] .av-armR .av-ul { transform: rotate(-72.8deg); }
+.avatar[data-state="thinking"] .av-armR .av-fa { transform: rotate(-116.4deg); }
+.avatar[data-state="thinking"] .av-armR .av-hand { transform: rotate(24.2deg); opacity: 1; }
+
+
+</style>
+  <link rel="stylesheet" href="./css/no-motion.css" />
+  <link rel="stylesheet" href="./css/vibrant-theme.css" />
+  <link rel="stylesheet" href="./css/assistant.css" />
+  <link rel="stylesheet" href="./css/admin-workspace.css" />
+  <link rel="icon" type="image/png" href="./assets/signbridge-mark.png" />
+  <link rel="stylesheet" href="./css/branding.css" />
+  <link rel="stylesheet" href="./css/dashboard-polish.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/design-tokens.css">
+  <link rel="stylesheet" href="./css/design-system.css">
+  <link rel="stylesheet" href="./css/dashboard-workspace.css">
+  <link rel="stylesheet" href="./css/dashboard-home.css">
+</head>
+<body class="dashboard-page sentence-display-only">
+  <a class="dashboard-skip" href="#mainContent">Skip to dashboard content</a>
+  <!-- Shared SVG gradient (same as pages 1-3) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="gMain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+  </defs></svg>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="top-left">
+      <a class="logo" href="#" data-route="dashboard" aria-label="MINDMATRIX SIGNBRIDGE AI">
+        <img class="logo-mark" src="./assets/signbridge-mark.png" alt="" />
+        <span class="logo-text"><span class="logo-name"><span class="brand-main">MindMatrix</span> <span class="brand-sub">SignBridge</span></span><small>AI SIGN LANGUAGE</small></span>
+      </a>
+    </div>
+    <div class="header-context" aria-label="Current page">
+      <span class="header-context-kicker">Communication Workspace</span>
+      <strong>Main Dashboard</strong>
+    </div>
+    <div class="top-right">
+      <button type="button" class="icon-btn" id="topbarSettings" aria-label="Open settings" title="Settings">⚙</button>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle light / dark theme" title="Light and dark mode">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4-1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <div class="profile">
+        <button type="button" class="avatar-btn" id="profileBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Open profile menu"><span id="profileInitial">U</span><span class="profile-label" id="profileLabel">Guest</span></button>
+        <div class="menu" id="profileMenu" role="menu" hidden>
+          <div class="menu-head"><strong id="menuName">Guest</strong><small id="menuEmail">Not signed in</small></div>
+          <button role="menuitem" data-act="profile">My Profile</button>
+          <button role="menuitem" data-act="personal">Personal Information</button>
+          <button role="menuitem" data-act="lang">Language Preferences</button>
+          <button role="menuitem" data-act="disability">Disability Preferences</button>
+          <button role="menuitem" data-route="platform">Platform Tools</button>
+          <button role="menuitem" data-act="training" id="recordModeLink" hidden>Record mode</button>
+          <button role="menuitem" data-act="logout" class="danger">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash mm-main" id="mainContent">
+    <section class="dashboard-intro" aria-labelledby="dashboardTitle">
+      <div>
+        <p class="dashboard-eyebrow">Communication workspace</p>
+        <h1 id="dashboardTitle">Main Dashboard</h1>
+        <p class="dashboard-description">Preview your hand, compose sentences and speak your message.</p>
+      </div>
+    </section>
+    <!-- Status strip -->
+    <section class="status" aria-label="Recognition status">
+      <div class="chip"><span>Camera</span><b id="stCamera">Off</b></div>
+      <div class="chip"><span>Conversation</span><b id="stRecog">Idle</b></div>
+      <div class="chip"><span>Sign language</span><b id="stSign">ISL</b></div>
+      <div class="chip"><span>Output language</span><b id="stOut">English</b></div>
+    </section>
+
+    <div class="grid">
+      <!-- ============ LEFT: CAMERA ============ -->
+      <section class="card cam-card" id="cameraPreview" aria-labelledby="camTitle">
+        <div class="card-head">
+          <h2 id="camTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.8"/></svg>Camera Preview</h2>
+          <div class="cam-head-tools">
+            <span class="camera-status-badge" id="cameraStatusBadge" data-state="off">Off</span>
+              <span class="hand-indicator" id="handIndicator" data-state="off" role="status" aria-live="polite"><i aria-hidden="true"></i><b id="handState">Camera unavailable</b></span>
+            <span class="live-dot" id="liveDot" hidden><i></i>LIVE</span>
+          </div>
+        </div>
+        <div class="viewport" id="viewport" data-state="off">
+          <button type="button" class="fullscreen-btn" id="fullscreenBtn" aria-label="Toggle camera fullscreen" title="Toggle fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg></button>
+          <video id="video" playsinline muted></video>
+          <canvas id="landmarkCanvas" aria-hidden="true"></canvas>
+          <div class="frame-guide" aria-hidden="true"></div>
+          <div class="overlay" id="camOverlay">
+            <p class="stage3-notice" id="cameraNotice" role="status">Start the camera to preview your hand.</p>
+            <div class="cam-avatar" aria-hidden="true"><img class="cloud-assistant" src="./assets/cloud-assistant-cutout.png" alt=""><svg class="avatar" viewBox="0 0 300 380" role="img" aria-label="AI assistant avatar" data-state="idle">
+          <defs>
+            <radialGradient id="avGlow" cx="50%" cy="45%" r="55%">
+              <stop offset="0" stop-color="#22d3ee" stop-opacity=".38" />
+              <stop offset="1" stop-color="#22d3ee" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="avSkin" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f8d6b8" />
+              <stop offset="1" stop-color="#e5b08b" />
+            </linearGradient>
+            <linearGradient id="avHair" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2c2845" />
+              <stop offset="1" stop-color="#14111f" />
+            </linearGradient>
+            <linearGradient id="avSuit" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#26397a" />
+              <stop offset="1" stop-color="#0e183c" />
+            </linearGradient>
+            <linearGradient id="avSleeve" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#243a7c" />
+              <stop offset="1" stop-color="#162760" />
+            </linearGradient>
+            <radialGradient id="avIris" cx=".5" cy=".38" r=".7">
+              <stop offset="0" stop-color="#9a6a45" />
+              <stop offset="1" stop-color="#3d2416" />
+            </radialGradient>
+            <clipPath id="avEyeClip">
+              <ellipse cx="124" cy="152" rx="11.5" ry="12.5" />
+              <ellipse cx="176" cy="152" rx="11.5" ry="12.5" />
+            </clipPath>
+            <filter id="avBlur"><feGaussianBlur stdDeviation="6" /></filter>
+          </defs>
+
+          <ellipse cx="150" cy="200" rx="145" ry="165" fill="url(#avGlow)" />
+          <ellipse cx="150" cy="366" rx="95" ry="10" fill="#000" opacity=".35" filter="url(#avBlur)" />
+
+          <g class="av-breath">
+            <!-- Jacket / torso -->
+            <path d="M36 386C36 318 44 268 86 259Q106 253 122 250Q150 262 178 250Q194 253 214 259C256 268 264 318 264 386Z" fill="url(#avSuit)" />
+            <path d="M36 386C36 318 44 268 86 259Q106 253 122 250M264 386C264 318 256 268 214 259Q194 253 178 250" fill="none" stroke="#22d3ee" stroke-opacity=".3" stroke-width="2" />
+            <path d="M122 250Q150 262 178 250L150 316Z" fill="#eaf2ff" />
+            <path d="M122 250L150 316 178 250" fill="none" stroke="#22d3ee" stroke-opacity=".9" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M150 316V386" stroke="#22d3ee" stroke-opacity=".45" stroke-width="1.6" />
+            <path d="M122 250L150 316 116 344 82 286Z" fill="#0a1230" opacity=".32" />
+            <path d="M178 250L150 316 184 344 218 286Z" fill="#0a1230" opacity=".32" />
+            <rect x="187" y="322" width="22" height="14" rx="4" fill="#0a1230" stroke="#22d3ee" stroke-opacity=".8" stroke-width="1.3" />
+            <circle cx="198" cy="329" r="2.6" fill="#22d3ee" class="av-pulse" />
+
+            <!-- Neck -->
+            <path d="M134 196h32v50c0 9-7 15-16 15s-16-6-16-15z" fill="#e0aa85" />
+            <ellipse cx="150" cy="227" rx="15" ry="6" fill="#b06d49" opacity=".28" />
+
+            <!-- Head -->
+            <g transform="translate(0 10) translate(150 214) scale(1.08) translate(-150 -214)">
+            <g class="av-head">
+              <g class="av-headfx">
+                <!-- ears -->
+                <ellipse cx="94" cy="153" rx="8.5" ry="12" fill="#e2ae89" />
+                <ellipse cx="206" cy="153" rx="8.5" ry="12" fill="#e2ae89" />
+
+                <!-- face -->
+                <path d="M95 138C95 100 120 82 150 82C180 82 205 100 205 138C205 170 190 212 150 214C110 212 95 170 95 138Z" fill="url(#avSkin)" />
+                <ellipse cx="112" cy="177" rx="10.5" ry="6.2" fill="#ff7f7a" opacity=".15" />
+                <ellipse cx="188" cy="177" rx="10.5" ry="6.2" fill="#ff7f7a" opacity=".15" />
+
+                <!-- hair -->
+                <path d="M92 152C79 98 98 48 150 45C203 43 223 94 208 152L205 140C203 124 196 112 183 106C168 112 150 109 132 111C118 113 108 123 104 140Z" fill="url(#avHair)" />
+                <path d="M100 92C110 58 160 38 202 72C184 60 156 62 132 80C120 88 110 92 100 92Z" fill="#413a6e" opacity=".6" />
+                <path d="M120 104C140 92 166 94 184 108" fill="none" stroke="#4a4380" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M126 62C140 52 164 52 182 62" fill="none" stroke="#7a72c4" stroke-opacity=".6" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M98 108C102 96 110 88 120 84" fill="none" stroke="#4a4380" stroke-opacity=".6" stroke-width="2" stroke-linecap="round" />
+
+                <!-- eyes -->
+                <g class="av-eyes">
+                  <ellipse cx="124" cy="152" rx="11.5" ry="12.5" fill="#ffffff" />
+                  <ellipse cx="176" cy="152" rx="11.5" ry="12.5" fill="#ffffff" />
+                  <g clip-path="url(#avEyeClip)">
+                    <g class="av-gaze">
+                      <circle cx="124" cy="153" r="8.8" fill="url(#avIris)" />
+                      <circle cx="176" cy="153" r="8.8" fill="url(#avIris)" />
+                      <circle cx="124" cy="153" r="8.8" fill="none" stroke="#22d3ee" stroke-opacity=".4" stroke-width="1.2" />
+                      <circle cx="176" cy="153" r="8.8" fill="none" stroke="#22d3ee" stroke-opacity=".4" stroke-width="1.2" />
+                      <circle cx="124" cy="153" r="4.4" fill="#170d08" />
+                      <circle cx="176" cy="153" r="4.4" fill="#170d08" />
+                      <circle cx="120.5" cy="148.5" r="3.2" fill="#fff" />
+                      <circle cx="172.5" cy="148.5" r="3.2" fill="#fff" />
+                      <circle cx="127.5" cy="157.5" r="1.6" fill="#fff" opacity=".9" />
+                      <circle cx="179.5" cy="157.5" r="1.6" fill="#fff" opacity=".9" />
+                    </g>
+                  </g>
+                  <path d="M111.5 148.5Q124 138 136.5 148.5M163.5 148.5Q176 138 188.5 148.5" fill="none" stroke="#1b1020" stroke-width="2.6" stroke-linecap="round" />
+                </g>
+
+                <!-- brows -->
+                <path class="av-brow av-browL" d="M107 133Q121 125.5 138 130.5" fill="none" stroke="#2a1c1c" stroke-width="4.2" stroke-linecap="round" />
+                <path class="av-brow av-browR" d="M162 130.5Q179 125.5 193 133" fill="none" stroke="#2a1c1c" stroke-width="4.2" stroke-linecap="round" />
+
+                <!-- nose -->
+                <path d="M146.5 168Q150 172.5 153.5 168" fill="none" stroke="#c98a66" stroke-width="2.2" stroke-linecap="round" />
+
+                <!-- mouths (cross-faded by state) -->
+                <g class="av-mouth">
+                  <path class="av-m av-m-smile" d="M136 186Q150 197 164 186" fill="none" stroke="#9b4a43" stroke-width="3.3" stroke-linecap="round" />
+                  <g class="av-m av-m-open">
+                    <g class="av-talk">
+                      <path d="M136 184.5C139 201 161 201 164 184.5Q150 189.5 136 184.5Z" fill="#8e3b3b" />
+                      <path d="M139.5 186.5Q150 190.5 160.5 186.5L159.5 189Q150 192.5 140.5 189Z" fill="#fff" />
+                      <ellipse cx="150" cy="195.5" rx="6.5" ry="3" fill="#d9706c" />
+                    </g>
+                  </g>
+                  <path class="av-m av-m-hmm" d="M140 190Q150 192.5 161 186.5" fill="none" stroke="#9b4a43" stroke-width="3.1" stroke-linecap="round" />
+                </g>
+              </g>
+            </g>
+            </g>
+
+            <!-- Left arm (viewer's left) -->
+            <g class="av-arm av-armL">
+              <g class="av-ul">
+                <rect x="70" y="256" width="28" height="76" rx="14" fill="url(#avSleeve)" />
+                <path d="M71.5 270V312" fill="none" stroke="#22d3ee" stroke-opacity=".28" stroke-width="1.2" stroke-linecap="round" />
+                <g class="av-fa">
+                  <g class="av-fwob">
+                    <g class="av-hand">
+        <g transform="translate(84 362) scale(1.28) translate(-84 -362)">
+                      <ellipse cx="98" cy="376" rx="5.2" ry="10.5" transform="rotate(-16 98 376)" fill="url(#avSkin)" />
+                      <rect x="71" y="360" width="26" height="34" rx="12" fill="url(#avSkin)" />
+                      <path d="M78 380V392M84 379V394M90 380V392" fill="none" stroke="#c98a66" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round" />
+                    </g>
+        </g>
+                    <circle cx="84" cy="320" r="13.5" fill="url(#avSleeve)" />
+                    <rect x="71" y="308" width="26" height="60" rx="13" fill="url(#avSleeve)" />
+                    <rect x="70.5" y="356" width="27" height="5" rx="2.5" fill="#22d3ee" opacity=".9" />
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- Right arm (viewer's right): same arm, mirrored -->
+            <g transform="translate(300 0) scale(-1 1)">
+              <g class="av-arm av-armR">
+                <g class="av-ul">
+                  <rect x="70" y="256" width="28" height="76" rx="14" fill="url(#avSleeve)" />
+                  <path d="M71.5 270V312" fill="none" stroke="#22d3ee" stroke-opacity=".28" stroke-width="1.2" stroke-linecap="round" />
+                  <g class="av-fa">
+                    <g class="av-fwob">
+                      <g class="av-hand">
+        <g transform="translate(84 362) scale(1.28) translate(-84 -362)">
+                        <ellipse cx="98" cy="376" rx="5.2" ry="10.5" transform="rotate(-16 98 376)" fill="url(#avSkin)" />
+                        <rect x="71" y="360" width="26" height="34" rx="12" fill="url(#avSkin)" />
+                        <path d="M78 380V392M84 379V394M90 380V392" fill="none" stroke="#c98a66" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round" />
+                      </g>
+        </g>
+                      <circle cx="84" cy="320" r="13.5" fill="url(#avSleeve)" />
+                      <rect x="71" y="308" width="26" height="60" rx="13" fill="url(#avSleeve)" />
+                      <rect x="70.5" y="356" width="27" height="5" rx="2.5" fill="#22d3ee" opacity=".9" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg></div>
+            <p id="camMsg">Start the camera to scan and track up to two hands locally.</p>
+          </div>
+        </div>
+          <p id="recognitionHint" hidden role="status">Show your hand inside the frame.</p>
+          <section id="calibrationCard" hidden aria-labelledby="calibrationTitle">
+            <strong id="calibrationTitle">Camera tips</strong>
+            <ul>
+              <li>Use even lighting and a plain background.</li>
+              <li>Keep a comfortable distance and your hands fully in frame.</li>
+            </ul>
+            <button class="chip-btn" id="dismissCalibration" type="button">Got it</button>
+          </section>
+        <p class="hint">Position your hands clearly inside the camera frame and perform sign-language gestures.</p>
+        <div class="actions">
+          <button class="btn-primary" id="startBtn" type="button"><span class="btn-label">START CAMERA</span></button>
+          <button class="btn-back" id="stopBtn" type="button" disabled>END CONVERSATION</button>
+            <button class="chip-btn retry-btn" id="retryBtn" type="button" hidden>Retry</button>
+        </div>
+      </section>
+
+      <!-- ============ RIGHT: OUTPUT BOXES ============ -->
+      <div class="side">
+        <section class="card" id="recognitionCard" aria-labelledby="signsTitle">
+          <div class="card-head">
+            <div><h2 id="signsTitle">Letter Conversation</h2></div>
+            <div class="mini-actions">
+              <span class="recognition-status-badge" id="recognitionStatusBadge" data-state="idle">Idle</span>
+              <button class="chip-btn" id="undoBtn" type="button" disabled>Undo</button>
+            </div>
+          </div>
+          <div class="latest" id="latest" aria-live="off" aria-atomic="true">
+            <span class="latest-label">Possible letter · local AI suggestion</span>
+            <strong id="latestWord">—</strong>
+            <div class="recognition-meta"><span id="recognitionTimestamp">Waiting for a hand pose</span></div>
+          </div>
+          <section class="letter-flow" aria-labelledby="letterFlowTitle">
+            <strong id="letterFlowTitle">Spell your message one letter at a time</strong>
+            <p>Start the camera, hold one alphabet sign steady, then select Next letter to accept it and capture the next. End the conversation to turn off the camera and ask LM Studio to compose a sentence from your word.</p>
+            <div class="mini-actions wrap">
+              <button class="chip-btn" id="letterStartBtn" type="button">Start conversation</button>
+              <button class="chip-btn" id="letterNextBtn" type="button" disabled>Next letter</button>
+              <button class="chip-btn" id="letterRetryBtn" type="button" disabled>Retry letter</button>
+              <button class="chip-btn" id="letterFinishBtn" type="button" disabled>End conversation</button>
+            </div>
+            <p id="letterFlowStatus" role="status" aria-live="polite">Enable LM Studio in Settings, then start a conversation.</p>
+            <div class="letter-word" aria-live="polite">Spelled word <b id="letterWordOutput">—</b></div>
+          </section>
+          <ol class="signs" id="signs" aria-label="Recognized signs" aria-live="polite"><li class="empty" id="signsEmpty">Waiting for your gestures...</li></ol>
+          <div class="word-actions" id="wordActions" aria-label="Selected recognized word actions" hidden>
+            <strong id="selectedWordLabel">Selected word</strong>
+            <button class="chip-btn" id="editWordBtn" type="button">Edit</button>
+            <button class="chip-btn word-remove" id="removeWordBtn" type="button">Remove</button>
+          </div>
+          <form class="word-editor" id="wordEditor" hidden>
+            <label for="wordEditInput">Correct recognized word</label>
+            <input id="wordEditInput" type="text" maxlength="40" autocomplete="off" required />
+            <div class="word-editor-actions">
+              <button class="chip-btn" id="saveWordEditBtn" type="submit">Save</button>
+              <button class="chip-btn" id="cancelWordEditBtn" type="button">Cancel</button>
+            </div>
+          </form>
+          <div class="demo" id="demoBox" hidden>
+            <p><b>DEMO MODE</b> – tap words to test the interface. These are manual inputs, not detections.</p>
+            <div class="demo-chips" id="demoChips"></div>
+          </div>
+        </section>
+
+        <section class="card" id="recordPanel" aria-labelledby="recordHeading" hidden>
+          <div class="card-head">
+            <div class="record-heading">
+              <span class="record-kicker">ADMIN WORKSPACE <span aria-hidden="true">/</span> SIGN DATASET</span>
+              <h2 id="recordHeading">ISL sample collection</h2>
+              <p class="sub">Capture landmark coordinates only; video and images are never saved.</p>
+            </div>
+            <span class="record-access">Admin tools</span>
+          </div>
+          <div class="drawer-body">
+            <section class="dataset-workspace" id="datasetWorkspace" aria-labelledby="datasetWorkspaceTitle">
+              <div class="dataset-workspace-head">
+                <div>
+                  <span class="record-kicker">PRIVATE LOCAL DATASET</span>
+                  <h3 id="datasetWorkspaceTitle">Dataset management</h3>
+                </div>
+                <span class="record-access" id="datasetStatus">No dataset selected</span>
+              </div>
+              <div class="dataset-controls">
+                <label for="datasetSelect">Dataset</label>
+                <select id="datasetSelect"><option value="">Select dataset</option></select>
+                <label for="datasetName">Dataset name</label>
+                <input id="datasetName" type="text" maxlength="120" placeholder="New dataset name" autocomplete="off" />
+                <label for="datasetIdentifier">Dataset identifier</label>
+                <input id="datasetIdentifier" type="text" maxlength="64" placeholder="Dataset identifier" autocomplete="off" />
+                <button class="chip-btn" id="createDatasetBtn" type="button">Create dataset</button>
+              </div>
+              <div class="dataset-controls">
+                <label for="datasetCategorySelect">Sign category</label>
+                <select id="datasetCategorySelect"><option value="">Select category</option></select>
+                <label for="datasetCategoryIdentifier">Category identifier</label>
+                <input id="datasetCategoryIdentifier" type="text" maxlength="64" placeholder="Category identifier" autocomplete="off" />
+                <select id="datasetCategoryLabel" aria-label="Production vocabulary label">
+                  <option>Hello</option><option>Thank you</option><option>Yes</option><option>No</option>
+                  <option>Help</option><option>Water</option><option>Food</option><option>Please</option>
+                  <option>Sorry</option><option>Good</option>
+                </select>
+                <button class="chip-btn" id="createCategoryBtn" type="button">Add category</button>
+              </div>
+              <div class="dataset-actions">
+                <button class="btn-primary" id="startDatasetCollectionBtn" type="button" disabled>START DATASET COLLECTION</button>
+                <button class="btn-back" id="stopDatasetCollectionBtn" type="button" disabled>STOP COLLECTION</button>
+                <strong id="datasetSampleCount">0 collected</strong>
+                <p id="datasetCollectionStatus" role="status" aria-live="polite">Select a dataset and category to begin.</p>
+              </div>
+              <div class="dataset-review-grid">
+                <section aria-labelledby="datasetReviewTitle">
+                  <h4 id="datasetReviewTitle">Review queue</h4>
+                  <ol id="datasetReviewQueue"><li class="empty">No pending samples.</li></ol>
+                </section>
+                <section aria-labelledby="datasetQualityTitle">
+                  <h4 id="datasetQualityTitle">Quality report</h4>
+                  <div id="datasetQuality" class="dataset-quality">No quality report yet.</div>
+                </section>
+              </div>
+              <div class="dataset-export">
+                <strong>Export approved samples</strong>
+                <label for="trainRatio">Train %</label><input id="trainRatio" type="number" min="0" max="100" value="70" />
+                <label for="validationRatio">Validation %</label><input id="validationRatio" type="number" min="0" max="100" value="15" />
+                <label for="testRatio">Test %</label><input id="testRatio" type="number" min="0" max="100" value="15" />
+                <label for="exportSeed">Seed</label><input id="exportSeed" type="number" min="0" max="2147483647" value="42" />
+                <button class="chip-btn" id="exportDatasetBtn" type="button" disabled>Export dataset</button>
+                <p id="datasetExportStatus" role="status" aria-live="polite"></p>
+              </div>
+                <div class="dataset-models">
+                  <strong>Model versions</strong>
+                  <select id="modelVersionSelect" aria-label="Model version"><option value="">No model versions</option></select>
+                  <button class="chip-btn" id="activateModelBtn" type="button" disabled>Activate</button>
+                  <button class="chip-btn" id="viewModelMetricsBtn" type="button" disabled>View metrics</button>
+                  <div id="modelMetrics" class="dataset-quality">No metrics loaded.</div>
+                  <p id="modelActivationStatus" role="status" aria-live="polite"></p>
+                </div>
+            </section>
+            <p class="note">Capture quality: vary distance, angle, lighting, and hand position. Include several people and both hands.</p>
+          </div>
+        </section>
+
+        <section class="card" id="sentenceCard" aria-labelledby="sentTitle">
+          <div class="card-head">
+            <div><h2 id="sentTitle">AI Sentence Builder</h2></div>
+            <span class="sentence-status-badge" id="sentenceStatusBadge" data-state="ready">Ready</span>
+          </div>
+          <div class="sentence" id="sentence" aria-live="off"><span class="placeholder">Your sentence will appear here.</span></div>
+          <div class="recognized-input" aria-labelledby="recognizedInputTitle">
+            <span id="recognizedInputTitle">Recognized input</span>
+            <div id="recognizedInputChips" class="recognized-input-chips">
+              <span class="ui-chip">No recognized words</span>
+            </div>
+          </div>
+          <textarea id="sentenceEdit" hidden aria-label="Edit sentence" rows="3"></textarea>
+          <div class="sentence-processing" id="sentenceProcessing" role="status" aria-live="polite" hidden>
+            <span class="sentence-processing-dot" aria-hidden="true"></span>
+            <span>Building sentence…</span>
+          </div>
+          <div class="ai-source" id="sentenceSource" aria-live="polite">
+            <span id="aiPolished" class="ai-tag" hidden>AI polished</span>
+            <button class="chip-btn" id="usePlainSentence" type="button" hidden>Restore deterministic</button>
+            <button class="chip-btn" id="restoreAiSentence" type="button" hidden>Restore AI sentence</button>
+          </div>
+          <div class="mini-actions wrap">
+            <span class="visually-hidden" id="sentenceAnnouncement" role="status" aria-live="polite" aria-atomic="true"></span>
+            <button class="chip-btn" id="buildSentenceBtn" type="button">Build Sentence</button>
+            <button class="chip-btn" id="polishSentenceBtn" type="button">Polish with AI</button>
+            <button class="chip-btn" id="editBtn" type="button">Edit Sentence</button>
+            <button class="chip-btn" id="cancelEditBtn" type="button" hidden>Cancel Edit</button>
+            <button class="chip-btn" id="copyBtn" type="button">Copy Text</button>
+            <button class="chip-btn" id="speakBtn" type="button">Speak</button>
+            <button class="chip-btn" id="clearSentBtn" type="button">Clear Sentence</button>
+            <button class="chip-btn" id="fullscreenCaptionBtn" type="button">Fullscreen captions</button>
+          </div>
+          <p id="speechAccessHint" class="note" hidden>Use Speak to read the current sentence aloud. Automatic speech is not enabled.</p>
+          <section class="communication-tools" id="communicationTools" aria-label="Quick phrases and typed speech">
+            <div>
+              <h3>Quick phrases</h3>
+              <div id="quickPhrases" class="quick-phrases" aria-live="polite"></div>
+              <div id="customPhrases" class="quick-phrases" aria-label="Your saved phrases" aria-live="polite"></div>
+            </div>
+            <form id="phraseForm" class="phrase-form">
+              <label for="phraseInput">Add a phrase</label>
+              <input id="phraseInput" type="text" maxlength="100" autocomplete="off" required />
+              <select id="phraseLanguage" aria-label="Phrase language">
+                <option value="en">English</option><option value="hi">Hindi</option><option value="mr">Marathi</option>
+              </select>
+              <button class="chip-btn" type="submit">Save phrase</button>
+            </form>
+            <p id="phraseStatus" class="note" role="status" aria-live="polite"></p>
+            <form id="typedSpeechForm" class="typed-speech">
+              <label for="typedSpeechText">Type to speak</label>
+              <input id="typedSpeechText" type="text" maxlength="300" autocomplete="off" />
+              <select id="typedSpeechLanguage" aria-label="Typed speech language">
+                <option value="en">English</option><option value="hi">Hindi</option><option value="mr">Marathi</option>
+              </select>
+              <button class="chip-btn" id="typedSpeakBtn" type="submit">Speak typed text</button>
+            </form>
+            <button class="chip-btn emergency-btn" id="emergencyBtn" type="button">I need help</button>
+          </section>
+        </section>
+      </div>
+    </div>
+  </main>
+<div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="setTitle" aria-hidden="true">
+    <div class="drawer-head"><h2 id="setTitle">Settings</h2><button class="icon-btn" id="closeSettings" type="button" aria-label="Close settings"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer-body">
+      <fieldset><legend>Camera Settings</legend>
+        <label for="camSelect">Camera</label><select id="camSelect" disabled><option value="">Default camera</option></select>
+      </fieldset>
+      <fieldset><legend>Language</legend>
+        <label>Selected languages</label><p class="static" id="setSelected">—</p>
+        <label for="setDefault">Default (output) language</label>
+        <select id="setDefault"><option value="en">English</option><option value="hi">Hindi (हिंदी)</option><option value="mr">Marathi (मराठी)</option></select>
+        <p class="note">These are output-language preferences, not different sign languages. Translation only runs if your backend supports it.</p>
+      </fieldset>
+      <fieldset><legend>Text Size</legend>
+        <select id="setText" aria-label="Text size"><option value="1">Normal</option><option value="1.15">Large</option><option value="1.3">Extra large</option></select>
+      </fieldset>
+      <fieldset><legend>Voice Output Settings</legend>
+        <label for="setVoice">Voice</label><select id="setVoice"><option value="">Browser default</option></select>
+        <label for="setRate">Speed: <b id="rateVal">1.0×</b></label>
+        <input type="range" id="setRate" min="0.6" max="1.4" step="0.1" value="1" />
+        <label class="check" id="autoSpeakSetting"><input type="checkbox" id="setAutoSpeak" /> Speak each sentence after a pause</label>
+      </fieldset>
+      <fieldset id="llmSettings"><legend>Local LM Studio</legend>
+        <label class="check"><input type="checkbox" id="setLlmEnabled" /> Enable LM Studio letter suggestions and sentence generation</label>
+        <label for="setLlmUrl">Local LM Studio URL (blank uses the environment setting)</label>
+        <input class="llm-url" id="setLlmUrl" type="url" maxlength="256" placeholder="http://127.0.0.1:1234" />
+        <p class="note">Only localhost is accepted. Camera frames stay in the browser; normalized hand landmarks and your spelled word are sent to your local model.</p>
+        <div class="mini-actions">
+          <button class="chip-btn" id="testLlmBtn" type="button">Test connection</button>
+          <span id="llmStatus" role="status" aria-live="polite">Not tested</span>
+        </div>
+      </fieldset>
+      <fieldset id="quickPhraseSettings"><legend>Quick phrase behavior</legend>
+        <label class="check"><input type="checkbox" id="setQuickPhraseAppend" /> Add tapped phrases to the sentence</label>
+      </fieldset>
+      <fieldset><legend>Accessibility Preferences</legend>
+
+        <label class="check"><input type="checkbox" id="setContrast" /> High contrast outlines</label>
+        <label class="check"><input type="checkbox" id="setMotion" /> Reduced motion</label>
+      </fieldset>
+      <fieldset><legend>Privacy Settings</legend>
+        <p class="note">Camera video and hand tracking stay on this device. Only normalized landmark coordinates and the accepted spelled word go to your local LM Studio server.</p>
+      </fieldset>
+    </div>
+  </aside>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div id="visualAlertBanner" class="visual-alert-banner" role="status" aria-live="polite" hidden></div>
+  <div id="captionOverlay" class="caption-overlay" role="dialog" aria-modal="true" aria-label="Fullscreen captions" hidden>
+    <button class="chip-btn" id="closeCaptions" type="button">Close captions</button>
+    <section><p id="captionText" aria-live="polite">Your sentence will appear here.</p></section>
+  </div>
+  <script type="module">
+/* =========================================================
+   MINDMATRIX SIGNBRIDGE AI – Page 4: Live communication dashboard
+   Modules in this file (kept separate on purpose):
+     1. Config + local profile          4. Local LM Studio letter suggestions
+     2. Camera + MediaPipe tracking    5. SignList + SentenceBuilder (language processing)
+     3. UI helpers (toast, theme...)   6. Settings, profile menu, wiring
+   Nothing here fakes AI output. With no trained model, the page runs in
+   clearly labelled DEMO mode where words are tapped in by hand.
+   ========================================================= */
+
+/* ---------- 1. CONFIG ---------- */
+import { getProfile, getSettings, saveSettings, logout, recognizeLetter, generateSentenceFromSpelling, buildSentence as buildSentenceBridge, getLlmStatus, getPhrases, addPhrase, deletePhrase } from "./js/api.js";
+import {
+  listDatasets,
+  createDataset,
+  getDataset,
+  listDatasetCategories,
+  createDatasetCategory,
+  startDatasetCollection,
+  stopDatasetCollection,
+  saveDatasetSample,
+  listDatasetSamples,
+  reviewDatasetSample,
+  getDatasetQuality,
+  exportDataset,
+  listDatasetExports,
+  listModelVersions,
+  getModelMetrics,
+  setActiveModel,
+} from "./js/api.js";
+import {
+  getPlatformPreferences,
+  saveRecognitionHistory,
+  savePracticeAttempt,
+} from "./js/api.js";
+import { guardOnboarding } from "./js/guard.js";
+import { HandTracker } from "./js/tracker.js";
+import { getBrowserVoices, speakText } from "./js/speech.js";
+import { bindRouteLinks, navigate } from "./js/routes.js";
+import { setHiddenIfChanged, setTextIfChanged } from "./js/dom_updates.mjs";
+bindRouteLinks();
+if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+  const dashboardMetrics = {
+    dashboardChildListMutations: 0,
+    dashboardChildListTargets: [],
+  };
+  dashboardMetrics.reset = () => {
+    dashboardMetrics.dashboardChildListMutations = 0;
+    dashboardMetrics.dashboardChildListTargets = [];
+  };
+  window.__mindmatrixDevMetrics = dashboardMetrics;
+  const dashboardObserver = new MutationObserver((records) => {
+    const childListRecords = records.filter((record) => record.type === "childList");
+    dashboardMetrics.dashboardChildListMutations += childListRecords.length;
+    dashboardMetrics.dashboardChildListTargets.push(
+      ...childListRecords.map((record) => ({
+        id: record.target.id || "",
+        tag: record.target.tagName,
+        added: record.addedNodes.length,
+        removed: record.removedNodes.length,
+      })),
+    );
+  });
+  dashboardObserver.observe(document.querySelector(".dash"), {
+    childList: true,
+    subtree: true,
+  });
+}
+// Routes are resolved through routes.js.
+const LANG_NAMES = { en: "English", hi: "Hindi", mr: "Marathi" };
+
+const $ = (s) => document.querySelector(s);
+let profile = { name: "Guest", email: "", isGuest: true, role: "", preferredLanguages: ["en"], defaultLanguage: "en", communicationNeeds: [] };
+
+async function initProfile() {
+  const guarded = await guardOnboarding("dashboard");
+  if (!guarded) return false;
+  profile = guarded;
+  const settingsResult = await getSettings();
+  if (settingsResult.ok) {
+    Object.assign(S, settingsResult.data);
+    if (typeof settingsResult.data.camera === "string") S.cam = settingsResult.data.camera;
+    if (typeof settingsResult.data.outLang === "string") S.outLang = settingsResult.data.outLang;
+  }
+  return true;
+}
+
+/* ---------- Avatar (same SVG + states as pages 1-3) ---------- */
+const Avatar = { set() {}, play() {} };
+
+/* ---------- 3. UI HELPERS ---------- */
+function toast(type, title, msg, ms = 4500) {
+  const el = document.createElement("div"); el.className = `toast ${type}`;
+  const b = document.createElement("div"); const s = document.createElement("strong"); s.textContent = title;
+  b.append(s, document.createTextNode(msg)); el.append(b); $("#toasts").append(el);
+  setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 350); }, ms);
+}
+const root = document.documentElement;
+try { const t = localStorage.getItem("mmsb_theme"); if (t === "light" || t === "dark") root.dataset.theme = t; } catch (_) {}
+$("#themeToggle").onclick = () => {
+  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+  try { localStorage.setItem("mmsb_theme", root.dataset.theme); } catch (_) {}
+};
+const outLang = () => (S.outLang in LANG_NAMES ? S.outLang : "en");
+
+$("#topbarSettings").addEventListener("click", openSettings);
+
+/* ---------- Settings state (saved locally in SQLite) ---------- */
+const S = { text: 1, voice: "", rate: 1, motion: false, contrast: false, cam: "", outLang: "", calibrationDismissed: false, llm_enabled: false, llm_url: "", auto_speak: false, quick_phrase_append: true };
+const saveS = () => saveSettings({
+    camera: S.cam,
+    text: S.text,
+    voice: S.voice,
+    rate: S.rate,
+    motion: S.motion,
+    contrast: S.contrast,
+    outLang: S.outLang,
+    calibrationDismissed: S.calibrationDismissed,
+    llm_enabled: S.llm_enabled,
+    llm_url: S.llm_url,
+    auto_speak: S.auto_speak,
+    quick_phrase_append: S.quick_phrase_append,
+  }).then((result) => {
+    if (!result.ok) {
+      toast("error", "Settings not saved", result.error?.message || "Could not save your settings.");
+    }
+    return result;
+  });
+
+/* The browser owns the camera stream and hand tracker. */
+const viewport = $("#viewport");
+const video = $("#video");
+let lastCollectionSampleAt = 0;
+const Camera = {
+  stream: null,
+  opening: null,
+  async devices() {
+    if (!navigator.mediaDevices?.enumerateDevices) return [];
+    return navigator.mediaDevices.enumerateDevices();
+  },
+  async start(deviceId) {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw Object.assign(new Error("Camera unavailable"), { name: "Unsupported" });
+    }
+    if (this.opening) return this.opening;
+    this.opening = (async () => {
+      this.stop();
+      const videoConstraints = deviceId
+        ? { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } }
+        : { width: { ideal: 1280 }, height: { ideal: 720 } };
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: videoConstraints,
+      });
+      this.stream = stream;
+      video.srcObject = stream;
+      try {
+        await video.play();
+        await new Promise((resolve, reject) => {
+          if (video.videoWidth && video.videoHeight) return resolve();
+          const timer = setTimeout(() => reject(new Error("Camera preview timed out")), 8000);
+          video.addEventListener("loadedmetadata", () => {
+            clearTimeout(timer);
+            resolve();
+          }, { once: true });
+          video.addEventListener("error", () => {
+            clearTimeout(timer);
+            reject(new Error("Camera preview could not be loaded"));
+          }, { once: true });
+        });
+      } catch (error) {
+        this.stop();
+        throw error;
+      }
+      stream.getVideoTracks().forEach(track => {
+        track.onended = () => window.dispatchEvent(new Event("mindmatrix-camera-ended"));
+      });
+      await fillCameraList();
+      return stream;
+    })();
+    try {
+      return await this.opening;
+    } finally {
+      this.opening = null;
+    }
+  },
+  stop() {
+    this.stream?.getTracks().forEach(track => {
+      track.onended = null;
+      track.stop();
+    });
+    this.stream = null;
+    video.pause();
+    video.srcObject = null;
+  },
+};
+let trackerState = "off";
+let retryKind = null;
+let noHandResetTimer = null;
+let noHandHintTimer = null;
+let noHandResetDone = false;
+let letterCaptureArmed = false;
+let letterCapturePending = false;
+let letterConversationActive = false;
+let letterSentencePending = false;
+let pendingLetter = null;
+let letterFrameSamples = [];
+let letterFrameHandedness = null;
+const LETTER_CAPTURE_FRAME_COUNT = 5;
+let spellingLetters = [];
+function clearHandTimers() {
+  clearTimeout(noHandResetTimer);
+  clearTimeout(noHandHintTimer);
+  noHandResetTimer = null;
+  noHandHintTimer = null;
+  noHandResetDone = false;
+}
+function resetRecognitionState() {
+  letterCaptureArmed = false;
+}
+const HandDetection = new HandTracker(
+  video, $("#landmarkCanvas"), recognitionCallback, trackerStateCallback,
+);
+function recognitionCallback(landmarks, handedness) {
+    if (letterConversationActive && letterCaptureArmed && !letterCapturePending) {
+      if (letterFrameHandedness && handedness !== letterFrameHandedness) letterFrameSamples = [];
+      letterFrameHandedness = handedness;
+      letterFrameSamples.push(landmarks.slice());
+      if (letterFrameSamples.length < LETTER_CAPTURE_FRAME_COUNT) return Promise.resolve();
+      const stableLandmarks = landmarks.map((_, index) =>
+        letterFrameSamples.reduce((sum, frame) => sum + frame[index], 0) / letterFrameSamples.length,
+      );
+      letterFrameSamples = [];
+      letterCaptureArmed = false;
+      letterCapturePending = true;
+      $("#letterFlowStatus").textContent = "Asking your local LM Studio model for a letter suggestion…";
+      return recognizeLetter(stableLandmarks, handedness).then((result) => {
+        letterCapturePending = false;
+        if (!letterConversationActive) return result;
+        if (!result?.ok) {
+          $("#letterFlowStatus").textContent = result?.error?.message || "Letter suggestion failed. Try again.";
+          $("#letterNextBtn").disabled = false;
+          $("#letterRetryBtn").disabled = false;
+          return result;
+        }
+        if (!result.data.ready) {
+          pendingLetter = null;
+          $("#latestWord").textContent = "?";
+          $("#recognitionTimestamp").textContent = "Unclear pose — hold the sign steady and retry";
+          $("#letterFlowStatus").textContent = result.data.reason === "model_unavailable"
+            ? "The LM Studio model configured in Settings is not loaded. Load the selected model and retry."
+            : result.data.reason === "ambiguous_pose"
+              ? "LM Studio could not suggest a clear letter. Select Next letter to retry this position."
+              : `Letter suggestion unavailable (${result.data.reason || "unknown error"}). Check LM Studio and retry.`;
+          $("#letterNextBtn").disabled = false;
+          $("#letterRetryBtn").disabled = false;
+          return result;
+        }
+        pendingLetter = result.data.letter;
+        $("#latestWord").textContent = pendingLetter;
+        $("#recognitionTimestamp").textContent = "Possible letter · accept with Next letter";
+        $("#letterFlowStatus").textContent = `Possible letter ${pendingLetter}. Check it, then select Next letter to accept and continue.`;
+        $("#letterNextBtn").disabled = false;
+        $("#letterRetryBtn").disabled = false;
+        $("#letterFinishBtn").disabled = false;
+        return result;
+      }).catch(() => {
+        letterCapturePending = false;
+        $("#letterFlowStatus").textContent = "Could not reach LM Studio. Check Settings and its local server.";
+        $("#letterNextBtn").disabled = false;
+        $("#letterRetryBtn").disabled = false;
+      });
+    }
+    if (datasetCollectionActive && datasetCollectionSessionUuid) {
+      const now = performance.now();
+      if (now - lastCollectionSampleAt < 300) return Promise.resolve();
+      lastCollectionSampleAt = now;
+      return saveDatasetSample(
+        selectedDatasetId,
+        datasetCollectionSessionUuid,
+        selectedDatasetCategoryId,
+        handedness,
+        landmarks,
+      ).then((result) => {
+        if (result?.ok) {
+          const count = $("#datasetSampleCount");
+          if (count) {
+            const current = Number(count.dataset.count || 0) + 1;
+            count.dataset.count = String(current);
+            count.textContent = `${current} collected`;
+          }
+          $("#datasetCollectionStatus").textContent = result.data.isDuplicate
+            ? "Sample saved; duplicate warning."
+            : "Sample saved.";
+        } else {
+          $("#datasetCollectionStatus").textContent =
+            result?.error?.message || "The sample could not be saved.";
+        }
+        return result;
+      });
+    }
+    return Promise.resolve({ ok: true, data: { ready: false, reason: "conversation_not_active" } });
+}
+function trackerStateCallback(state, label) {
+    trackerState = state;
+    if (state === "error") {
+      toast("error", "Hand tracking unavailable", "The local MediaPipe runtime could not start.");
+      $("#camMsg").textContent = "Hand tracking failed. Check the local MediaPipe runtime, then retry.";
+      retryKind = "tracker";
+      $("#retryBtn").hidden = false;
+      updateRecogStatus();
+      return;
+    }
+    if (state === "detected") {
+      $("#recognitionHint").hidden = true;
+    } else if (state === "empty" && letterConversationActive) {
+      letterFrameSamples = [];
+      letterFrameHandedness = null;
+      $("#recognitionHint").hidden = false;
+    }
+    const indicator = $("#handIndicator");
+    if (["loading","off","failed","empty","detected"].includes(state)) {
+      indicator.dataset.state = state;
+      $("#handState").textContent = state === "off" ? "Conversation stopped" : label;
+    }
+    updateRecogStatus();
+}
+function camMessage(err) {
+  if (!window.isSecureContext) {
+    return "Camera access requires localhost or a secure HTTPS connection.";
+  }
+  switch (err?.name) {
+    case "NotAllowedError":
+    case "PermissionDeniedError":
+    case "SecurityError":
+      return "Camera permission was denied. Allow camera access in your browser settings and retry.";
+    case "NotFoundError":
+      return "No camera was found. Connect a camera and retry.";
+    case "OverconstrainedError":
+      return "The selected camera is unavailable. Choose another camera and retry.";
+    case "NotReadableError":
+      return "The camera is busy. Close other apps using it and retry.";
+    case "Unsupported":
+      return "This browser does not support camera access. Use a current browser on localhost or HTTPS.";
+    default:
+      return "The camera could not start. Check browser permissions and camera availability.";
+  }
+}
+function setCamState(state, msg) {
+  const on = state === "on";
+  const busy = state === "loading";
+  viewport.dataset.state = state;
+  $("#cameraStatusBadge").textContent = busy ? "Starting" : (on ? "On" : (state === "error" ? "Unavailable" : "Off"));
+  $("#stCamera").textContent = busy ? "Starting" : (on ? "On" : (state === "error" ? "Unavailable" : "Off"));
+  $("#liveDot").hidden = !on;
+  $("#cameraNotice").hidden = on;
+  setTextIfChanged($("#camMsg"), msg || (on ? "Camera is ready." : "Press Start Camera to begin."));
+  $("#startBtn").disabled = on || busy;
+  $("#stopBtn").disabled = !on;
+  $("#letterStartBtn").disabled = busy || letterConversationActive || letterSentencePending;
+  $("#letterNextBtn").disabled = !letterConversationActive || letterCapturePending || letterCaptureArmed || spellingLetters.length >= 32;
+  $("#letterRetryBtn").disabled = !letterConversationActive || letterCapturePending || letterCaptureArmed || !pendingLetter;
+  $("#letterFinishBtn").disabled = !letterConversationActive || letterCapturePending;
+  updateRecogStatus();
+}
+async function fillCameraList() {
+  const select = $("#camSelect");
+  const previous = S.cam || "";
+  try {
+    const devices = (await Camera.devices()).filter(device => device.kind === "videoinput");
+    select.replaceChildren(
+      new Option(devices.length ? "Default camera" : "No camera found", ""),
+      ...devices.map((device, index) =>
+        new Option(device.label || `Camera ${index + 1}`, device.deviceId)),
+    );
+    const stillAvailable = [...select.options].some(option => option.value === previous);
+    select.value = stillAvailable ? previous : "";
+    select.disabled = devices.length === 0;
+    if (!stillAvailable && previous) {
+      S.cam = "";
+      void saveS();
+    }
+  } catch {
+    select.replaceChildren(new Option("Camera list unavailable", ""));
+    select.disabled = true;
+  }
+}
+async function startCamera(deviceId = S.cam || "") {
+  if (Camera.stream && !deviceId && S.cam) deviceId = S.cam;
+  $("#startBtn").disabled = true;
+  setCamState("loading", "Requesting camera access…");
+  try {
+    await Camera.start(deviceId);
+    retryKind = null;
+    $("#retryBtn").hidden = true;
+    setCamState("on", "Camera preview is ready.");
+    $("#fullscreenBtn").disabled = false;
+    HandDetection.resize();
+  } catch (error) {
+    Camera.stop();
+    setCamState("error", camMessage(error));
+    retryKind = "camera";
+    $("#retryBtn").hidden = false;
+  }
+}
+function stopCameraStream() {
+  if (datasetCollectionActive) $("#stopDatasetCollectionBtn").click();
+  HandDetection.stop();
+  Camera.stop();
+  clearHandTimers();
+  resetRecognitionState();
+  $("#fullscreenBtn").disabled = true;
+  if (document.fullscreenElement === viewport) void document.exitFullscreen();
+  setCamState("off");
+}
+function stopCamera() {
+  if (letterConversationActive) {
+    void endLetterConversation();
+    return;
+  }
+  stopCameraStream();
+}
+async function toggleCameraFullscreen() {
+  try {
+    if (document.fullscreenElement === viewport) {
+      await document.exitFullscreen();
+    } else if (viewport.requestFullscreen) {
+      await viewport.requestFullscreen();
+    }
+  } catch {
+    toast("error", "Fullscreen unavailable", "Your browser could not enter fullscreen.");
+  }
+}
+function updateFullscreenControl() {
+  const active = document.fullscreenElement === viewport;
+  $("#fullscreenBtn").setAttribute("aria-pressed", String(active));
+  $("#fullscreenBtn").setAttribute(
+    "aria-label",
+    active ? "Exit camera fullscreen" : "Enter camera fullscreen",
+  );
+}
+$("#fullscreenBtn").addEventListener("click", toggleCameraFullscreen);
+document.addEventListener("fullscreenchange", () => {
+  updateFullscreenControl();
+  HandDetection.resize();
+});
+window.addEventListener("resize", () => HandDetection.resize());
+$("#startBtn").onclick = () => startCamera();
+$("#stopBtn").onclick = stopCamera;
+async function armLetterCapture() {
+  if (!letterConversationActive || letterCapturePending) return;
+  HandDetection.resize();
+  await HandDetection.start();
+  if (!HandDetection.active) {
+    $("#letterFlowStatus").textContent = "Hand tracking did not start. Check camera access and retry.";
+    return;
+  }
+  letterCaptureArmed = true;
+  letterFrameSamples = [];
+  letterFrameHandedness = null;
+  pendingLetter = null;
+  $("#latestWord").textContent = "—";
+  $("#recognitionTimestamp").textContent = "Waiting for a hand pose";
+  $("#letterFlowStatus").textContent = "Show one clear alphabet sign and hold it steady. The local model will suggest a letter.";
+  $("#letterNextBtn").disabled = true;
+  $("#letterRetryBtn").disabled = true;
+}
+$("#letterStartBtn").addEventListener("click", async () => {
+  $("#letterStartBtn").disabled = true;
+  const status = await getLlmStatus();
+  if (!status?.ok || !status.data.enabled || !status.data.reachable || !status.data.model_name) {
+    $("#letterFlowStatus").textContent = "LM Studio is not ready. Enable it in Settings, load a model, then use Test connection.";
+    $("#letterStartBtn").disabled = false;
+    openSettings();
+    return;
+  }
+  spellingLetters = [];
+  pendingLetter = null;
+  $("#letterWordOutput").textContent = "—";
+  $("#latestWord").textContent = "—";
+  letterConversationActive = true;
+  $("#letterStartBtn").disabled = true;
+  $("#letterFinishBtn").disabled = false;
+  $("#letterFlowStatus").textContent = `Connected to ${status.data.model_name}. Starting the camera…`;
+  if (!Camera.stream) await startCamera();
+  if (!Camera.stream) {
+    letterConversationActive = false;
+    $("#letterStartBtn").disabled = false;
+    return;
+  }
+  await armLetterCapture();
+  updateRecogStatus();
+});
+$("#letterNextBtn").addEventListener("click", async () => {
+  if (!letterConversationActive) return;
+  if (pendingLetter) spellingLetters.push(pendingLetter);
+  $("#letterWordOutput").textContent = spellingLetters.join("") || "—";
+  if (spellingLetters.length >= 32) {
+    $("#letterFlowStatus").textContent = "Maximum word length reached. End the conversation to compose the sentence.";
+    $("#letterNextBtn").disabled = true;
+    return;
+  }
+  await armLetterCapture();
+});
+$("#letterRetryBtn").addEventListener("click", () => {
+  if (!letterConversationActive || letterCapturePending) return;
+  pendingLetter = null;
+  void armLetterCapture();
+});
+async function endLetterConversation() {
+  if (!letterConversationActive) {
+    stopCameraStream();
+    return;
+  }
+  if (pendingLetter) spellingLetters.push(pendingLetter);
+  const word = spellingLetters.join("");
+  letterConversationActive = false;
+  letterCaptureArmed = false;
+  pendingLetter = null;
+  stopCameraStream();
+  $("#letterNextBtn").disabled = true;
+  $("#letterRetryBtn").disabled = true;
+  $("#letterFinishBtn").disabled = true;
+  $("#letterWordOutput").textContent = word || "—";
+  if (!word) {
+    $("#letterFlowStatus").textContent = "Conversation ended and camera stopped. No letters were accepted, so no sentence was generated.";
+    updateRecogStatus();
+    return;
+  }
+  letterSentencePending = true;
+  $("#letterStartBtn").disabled = true;
+  updateRecogStatus();
+  SignList.manual = "";
+  renderSentence();
+  $("#letterFlowStatus").textContent = `Camera stopped. Asking LM Studio to compose a sentence from “${word}”…`;
+  const result = await generateSentenceFromSpelling(word, outLang());
+  letterSentencePending = false;
+  $("#letterStartBtn").disabled = false;
+  if (!result?.ok) {
+    $("#letterFlowStatus").textContent = `${word} was spelled, but sentence generation failed: ${result?.error?.message || "LM Studio is unavailable."}`;
+    updateRecogStatus();
+    return;
+  }
+  SignList.manual = result.data.text;
+  renderSentence();
+  $("#letterFlowStatus").textContent = `Conversation ended. LM Studio suggested: ${result.data.text}`;
+  updateRecogStatus();
+}
+$("#letterFinishBtn").addEventListener("click", () => void endLetterConversation());
+if (navigator.mediaDevices?.addEventListener) {
+  navigator.mediaDevices.addEventListener("devicechange", () => {
+    void fillCameraList();
+    if (Camera.stream) {
+      const activeId = Camera.stream.getVideoTracks()[0]?.getSettings().deviceId;
+      if (activeId && ![...$("#camSelect").options].some(option => option.value === activeId)) {
+        window.dispatchEvent(new Event("mindmatrix-camera-ended"));
+      }
+    }
+  });
+}
+$("#dismissCalibration").addEventListener("click", () => {
+  S.calibrationDismissed = true;
+  saveS();
+  $("#calibrationCard").hidden = true;
+  void startCamera(true);
+});
+$("#retryBtn").addEventListener("click", async () => {
+  if (retryKind === "camera") return startCamera();
+  if (retryKind === "tracker") {
+    if (Camera.stream) {
+      HandDetection.stop();
+      await HandDetection.start();
+    }
+    return;
+  }
+});
+function updateRecogStatus() {
+  let text = "Idle";
+  if (viewport.dataset.state === "error") text = "Camera error";
+  else if (letterConversationActive && letterCapturePending) text = "Waiting for LM Studio";
+  else if (letterConversationActive && letterCaptureArmed) text = "Waiting for sign";
+  else if (letterConversationActive && pendingLetter) text = "Letter ready";
+  else if (!letterConversationActive && spellingLetters.length) text = "Conversation ended";
+  else if (trackerState === "off" && Camera.stream) text = "Camera ready";
+  else if (trackerState === "failed") text = "Tracker failed";
+  else if (trackerState === "loading") text = "Tracker loading";
+  setTextIfChanged($("#stRecog"), text);
+  const badgeState = text.includes("error") || text.includes("failed") ? "error" : (letterConversationActive ? "detecting" : "idle");
+  $("#recognitionStatusBadge").dataset.state = badgeState;
+  setTextIfChanged($("#recognitionStatusBadge"), text);
+}
+
+function flashVisualAlert(label) {
+  const banner = $("#visualAlertBanner");
+  banner.textContent = `Recognized sign: ${label}`;
+  banner.hidden = false;
+  banner.classList.remove("flash");
+  void banner.offsetWidth;
+  banner.classList.add("flash");
+  clearTimeout(banner.hideTimer);
+  banner.hideTimer = setTimeout(() => {
+    banner.hidden = true;
+    banner.classList.remove("flash");
+  }, 1400);
+}
+
+let recordMode = false;
+let platformPreferences = null;
+let recognitionSessionStartedAt = new Date().toISOString();
+let recognitionSessionSaved = false;
+let selectedDatasetId = null;
+let selectedDatasetCategoryId = null;
+let datasetCollectionSessionUuid = null;
+let datasetCollectionActive = false;
+
+/* ---------- 5. SIGN LIST + SENTENCE BUILDER ---------- */
+let sentenceEpoch = 0;
+let sentenceTimer = null;
+let autoSpeakTimer = null;
+let llmInFlight = false;
+let latestLlmRequest = null;
+let displayedSentence = "";
+let plainSentence = "";
+let sentenceLocked = false;
+let aiPolished = false;
+let deterministicSentence = "";
+let aiPolishedSentence = "";
+let manualSentencePreserved = false;
+const WORKSPACE_WORD_LIMIT = 30;
+const WORKSPACE_UNDO_LIMIT = 20;
+const workspaceUndo = [];
+
+function cloneWorkspaceItems(items) {
+  return items.map((item) => ({
+    ...item,
+    time: new Date(item.time),
+  }));
+}
+
+function pushWorkspaceUndo() {
+  workspaceUndo.push({
+    items: cloneWorkspaceItems(SignList.items),
+    seq: SignList.seq,
+    manual: SignList.manual,
+    selectedN: SignList.selectedN,
+  });
+  if (workspaceUndo.length > WORKSPACE_UNDO_LIMIT) workspaceUndo.shift();
+  updateUndoState();
+}
+
+function restoreWorkspaceUndo() {
+  const snapshot = workspaceUndo.pop();
+  if (!snapshot) return;
+  SignList.items = cloneWorkspaceItems(snapshot.items);
+  SignList.seq = snapshot.seq;
+  SignList.manual = snapshot.manual;
+  SignList.selectedN = snapshot.selectedN;
+  SignList.render();
+  rebuildSentence();
+  updateUndoState();
+}
+
+function renderRecognizedInput() {
+  const container = $("#recognizedInputChips");
+  if (!container) return;
+  container.replaceChildren();
+  if (!SignList.items.length) {
+    const empty = document.createElement("span");
+    empty.className = "ui-chip";
+    empty.textContent = "No recognized words";
+    container.append(empty);
+    return;
+  }
+  SignList.items
+    .filter((item) => item.source !== "demo")
+    .forEach((item) => {
+      const chip = document.createElement("span");
+      chip.className = "ui-chip";
+      chip.textContent = item.corrected
+        ? `${item.label} (corrected)`
+        : item.label;
+      container.append(chip);
+    });
+}
+
+function cancelSentenceWork() {
+  sentenceEpoch += 1;
+  clearTimeout(sentenceTimer);
+  clearTimeout(autoSpeakTimer);
+  sentenceTimer = null;
+  autoSpeakTimer = null;
+  latestLlmRequest = null;
+  return sentenceEpoch;
+}
+
+function dispatchLlmRequest(request) {
+  if (llmInFlight) {
+    latestLlmRequest = request;
+    return;
+  }
+  llmInFlight = true;
+  if ($("#polishSentenceBtn")) {
+    $("#polishSentenceBtn").disabled = true;
+    $("#polishSentenceBtn").textContent = "Polishing…";
+  }
+  if ($("#sentenceProcessing")) $("#sentenceProcessing").hidden = false;
+  if ($("#sentenceStatusBadge")) {
+    $("#sentenceStatusBadge").dataset.state = "processing";
+    $("#sentenceStatusBadge").textContent = "Processing";
+  }
+  buildSentenceBridge(request.words, {
+    language: request.language,
+    useLlm: true,
+  }).then((polished) => {
+    if (
+      request.epoch !== sentenceEpoch
+      || sentenceLocked
+      || !$("#sentenceEdit").hidden
+      || !polished?.ok
+      || polished.data.source !== "llm"
+    ) return;
+    displayedSentence = polished.data.text;
+    aiPolishedSentence = polished.data.text;
+    aiPolished = true;
+    $("#aiPolished").hidden = false;
+    $("#usePlainSentence").hidden = false;
+    $("#restoreAiSentence").hidden = false;
+    renderSentence();
+  }).catch(() => {}).then(() => {
+    llmInFlight = false;
+    if ($("#polishSentenceBtn")) {
+      $("#polishSentenceBtn").disabled = false;
+      $("#polishSentenceBtn").textContent = "Polish with AI";
+    }
+    if ($("#sentenceProcessing")) $("#sentenceProcessing").hidden = true;
+    if ($("#sentenceStatusBadge")) {
+      $("#sentenceStatusBadge").dataset.state = aiPolished ? "llm" : "ready";
+      $("#sentenceStatusBadge").textContent = aiPolished ? "AI polished" : "Ready";
+    }
+    const queued = latestLlmRequest;
+    latestLlmRequest = null;
+    if (
+      queued
+      && queued.epoch === sentenceEpoch
+      && !sentenceLocked
+      && $("#sentenceEdit").hidden
+      && S.llm_enabled
+    ) dispatchLlmRequest(queued);
+  });
+}
+
+function scheduleAutoSpeak(text, epoch) {
+  clearTimeout(autoSpeakTimer);
+  if (!S.auto_speak || !text || !$("#sentenceEdit").hidden) return;
+  autoSpeakTimer = setTimeout(() => {
+    if (epoch === sentenceEpoch && $("#sentenceEdit").hidden) {
+      void announceSpeech(text, outLang());
+    }
+  }, 1200);
+}
+
+function rebuildSentence() {
+  const epoch = cancelSentenceWork();
+  aiPolishedSentence = "";
+  aiPolished = false;
+  const words = SignList.items
+    .filter((item) => item.source !== "demo")
+    .map((item) => item.label);
+  const preservedManual = typeof SignList.manual === "string" && SignList.manual.trim()
+    ? SignList.manual.trim()
+    : null;
+  manualSentencePreserved = Boolean(preservedManual);
+  sentenceLocked = Boolean(preservedManual);
+  plainSentence = "";
+  displayedSentence = "";
+  deterministicSentence = "";
+  renderRecognizedInput();
+  $("#aiPolished").hidden = true;
+  $("#usePlainSentence").hidden = !deterministicSentence;
+  $("#restoreAiSentence").hidden = !aiPolishedSentence;
+  if ($("#sentenceProcessing")) $("#sentenceProcessing").hidden = !words.length;
+  if ($("#sentenceStatusBadge")) {
+    $("#sentenceStatusBadge").dataset.state = words.length ? "processing" : "ready";
+    $("#sentenceStatusBadge").textContent = words.length ? "Processing" : "Ready";
+  }
+  if (!words.length) {
+    if ($("#sentenceProcessing")) $("#sentenceProcessing").hidden = true;
+    if (preservedManual) {
+      SignList.manual = preservedManual;
+      displayedSentence = preservedManual;
+    } else {
+      SignList.manual = null;
+      displayedSentence = "";
+      sentenceLocked = false;
+    }
+    if ($("#sentenceStatusBadge")) {
+      $("#sentenceStatusBadge").dataset.state = preservedManual ? "manual" : "ready";
+      $("#sentenceStatusBadge").textContent = preservedManual ? "Manual sentence preserved" : "Ready";
+    }
+    renderSentence();
+    return;
+  }
+  const language = outLang();
+  buildSentenceBridge(words, { language, useLlm: false }).then((result) => {
+    if (epoch !== sentenceEpoch) return;
+    plainSentence = result?.ok
+      ? result.data.text
+      : words.join(" ").replace(/^./, (letter) => letter.toLocaleUpperCase());
+    deterministicSentence = plainSentence;
+    if (preservedManual) {
+      SignList.manual = preservedManual;
+      displayedSentence = preservedManual;
+    } else {
+      SignList.manual = null;
+      sentenceLocked = false;
+      displayedSentence = plainSentence;
+    }
+    renderSentence();
+    if (preservedManual) {
+      if ($("#sentenceProcessing")) $("#sentenceProcessing").hidden = true;
+      if ($("#sentenceStatusBadge")) {
+        $("#sentenceStatusBadge").dataset.state = "manual";
+        $("#sentenceStatusBadge").textContent = "Manual sentence preserved";
+      }
+      $("#usePlainSentence").hidden = !deterministicSentence;
+      $("#restoreAiSentence").hidden = !aiPolishedSentence;
+      return;
+    }
+    if (!S.llm_enabled) {
+      if ($("#sentenceProcessing")) $("#sentenceProcessing").hidden = true;
+      if ($("#sentenceStatusBadge")) {
+        $("#sentenceStatusBadge").dataset.state = "ready";
+        $("#sentenceStatusBadge").textContent = "Ready";
+      }
+    }
+    scheduleAutoSpeak(plainSentence, epoch);
+    if (!S.llm_enabled) return;
+    sentenceTimer = setTimeout(() => {
+      dispatchLlmRequest({ words, language, epoch });
+    }, 350);
+  });
+}
+
+const SignList = {
+  items: [],
+  seq: 0,
+  manual: null,
+  selectedN: null,
+  lastCommitted: null,
+  add(label, conf, source) {
+    const now = new Date();
+    if (source === "ai") {
+      const practicePrompt = new URLSearchParams(location.search).get("practice");
+      if (practicePrompt) {
+        void savePracticeAttempt(practicePrompt, label, conf);
+      }
+    }
+    if (
+      source === "ai"
+      && this.lastCommitted
+      && this.lastCommitted.label === label
+      && now.getTime() - this.lastCommitted.time.getTime() < 900
+    ) {
+      return;
+    }
+    this.lastCommitted = source === "ai" ? { label, time: now } : null;
+    pushWorkspaceUndo();
+    this.items.push({
+      label,
+      conf,
+      source,
+      n: ++this.seq,
+      time: now,
+      originalLabel: label,
+      corrected: false,
+    });
+    if (this.items.length > WORKSPACE_WORD_LIMIT) {
+      this.items.shift();
+      this.items.forEach((item, index) => { item.n = index + 1; });
+      this.seq = this.items.length;
+    }
+    this.selectedN = null;
+    this.render();
+    rebuildSentence();
+  },
+  render() {
+    const list = $("#signs");
+    list.replaceChildren();
+    if (!this.items.length) {
+      const empty = document.createElement("li");
+      empty.className = "empty";
+      empty.id = "signsEmpty";
+      empty.textContent = "Waiting for your gestures...";
+      list.append(empty);
+    }
+    this.items.forEach((item) => {
+      const li = document.createElement("li");
+      li.tabIndex = 0;
+      li.role = "option";
+      li.dataset.wordN = String(item.n);
+      li.setAttribute("aria-selected", String(item.n === this.selectedN));
+      li.classList.toggle("selected", item.n === this.selectedN);
+      li.append(document.createTextNode(`${item.n}. ${item.label}`));
+      const small = document.createElement("small");
+      const timestamp = item.time.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      small.textContent = item.conf != null
+        ? `${Math.round(item.conf * 100)}% · ${timestamp}`
+        : timestamp;
+      li.append(small);
+      if (item.corrected) {
+        const correction = document.createElement("span");
+        correction.className = "tag corrected-tag";
+        correction.textContent = "CORRECTED";
+        li.append(correction);
+      } else if (item.source === "demo") {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = "DEMO";
+        li.append(tag);
+      }
+      const select = () => this.select(item.n);
+      li.addEventListener("click", select);
+      li.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          select();
+        }
+      });
+      list.append(li);
+    });
+    updateSelectedWordActions();
+    renderRecognizedInput();
+    updateUndoState();
+  },
+  select(n) {
+    this.selectedN = n;
+    this.render();
+  },
+  undo() {
+    restoreWorkspaceUndo();
+  },
+  clear() {
+    if (!this.items.length) return;
+    pushWorkspaceUndo();
+    this.items = [];
+    this.seq = 0;
+    this.manual = null;
+    this.selectedN = null;
+    this.lastCommitted = null;
+    this.render();
+    rebuildSentence();
+  },
+};
+
+function updateUndoState() {
+  $("#undoBtn").disabled = workspaceUndo.length === 0;
+}
+
+function updateSelectedWordActions() {
+  const item = SignList.items.find((candidate) => candidate.n === SignList.selectedN);
+  if (!item) {
+    $("#wordActions").hidden = true;
+    $("#wordEditor").hidden = true;
+    return;
+  }
+  $("#wordActions").hidden = false;
+  $("#selectedWordLabel").textContent = item.corrected
+    ? `${item.label} (corrected from ${item.originalLabel})`
+    : item.label;
+}
+
+function removeSelectedWord() {
+  const index = SignList.items.findIndex((item) => item.n === SignList.selectedN);
+  if (index < 0) return;
+  pushWorkspaceUndo();
+  SignList.items.splice(index, 1);
+  SignList.items.forEach((item, position) => { item.n = position + 1; });
+  SignList.seq = SignList.items.length;
+  SignList.selectedN = null;
+  SignList.manual = null;
+  $("#wordEditor").hidden = true;
+  SignList.render();
+  rebuildSentence();
+}
+
+function openWordEditor() {
+  const item = SignList.items.find((candidate) => candidate.n === SignList.selectedN);
+  if (!item) return;
+  $("#wordEditInput").value = item.label;
+  $("#wordEditor").hidden = false;
+  $("#wordEditInput").focus();
+  $("#wordEditInput").select();
+}
+
+function saveSelectedWordCorrection(event) {
+  event.preventDefault();
+  const item = SignList.items.find((candidate) => candidate.n === SignList.selectedN);
+  if (!item) return;
+  const corrected = $("#wordEditInput").value.trim();
+  if (
+    !corrected
+    || corrected.length > 40
+    || /[\u0000-\u001f\u007f]/.test(corrected)
+  ) {
+    $("#wordEditInput").setAttribute("aria-invalid", "true");
+    toast("error", "Invalid correction", "Enter a word or short phrase up to 40 characters.");
+    $("#wordEditInput").focus();
+    return;
+  }
+  if (corrected === item.label) {
+    $("#wordEditor").hidden = true;
+    return;
+  }
+  pushWorkspaceUndo();
+  item.originalLabel = item.originalLabel || item.label;
+  item.label = corrected;
+  item.corrected = true;
+  $("#wordEditInput").removeAttribute("aria-invalid");
+  $("#wordEditor").hidden = true;
+  SignList.manual = null;
+  SignList.render();
+  rebuildSentence();
+}
+
+const sentenceText = () => SignList.manual !== null
+  ? SignList.manual
+  : displayedSentence;
+const editableSentenceText = () => $("#sentenceEdit").hidden
+  ? sentenceText()
+  : $("#sentenceEdit").value.trim();
+async function saveCurrentRecognitionSession(force = false) {
+  if (!force && recognitionSessionSaved) return;
+  if (!platformPreferences?.history_opt_in) return;
+  if (!SignList.items.length && !editableSentenceText()) return;
+  recognitionSessionSaved = true;
+  await saveRecognitionHistory(
+    SignList.items.map((item) => item.label),
+    editableSentenceText(),
+    recognitionSessionStartedAt,
+    new Date().toISOString(),
+  );
+}
+
+function renderSentence() {
+  const el = $("#sentence"), t = sentenceText();
+  if (el.dataset.lastRendered === t) return;
+  el.dataset.lastRendered = t;
+  el.textContent = ""; if (t) el.append(document.createTextNode(t)); else { const s = document.createElement("span"); s.className = "placeholder"; s.textContent = "Your sentence will appear here."; el.append(s); }
+  $("#captionText").textContent = t || "Your sentence will appear here.";
+  $("#sentenceAnnouncement").textContent = t ? `Sentence updated. ${t}` : "Sentence cleared.";
+  el.classList.remove("upd"); void el.offsetWidth; el.classList.add("upd");
+}
+
+/* ---------- 6. WIRING ---------- */
+$("#undoBtn").onclick = () => SignList.undo();
+$("#removeWordBtn").onclick = removeSelectedWord;
+$("#editWordBtn").onclick = openWordEditor;
+$("#cancelWordEditBtn").onclick = () => {
+  $("#wordEditInput").removeAttribute("aria-invalid");
+  $("#wordEditor").hidden = true;
+};
+$("#wordEditor").addEventListener("submit", saveSelectedWordCorrection);
+$("#clearSentBtn").onclick = () => {
+  cancelSentenceWork();
+  SignList.manual = "";
+  displayedSentence = "";
+  plainSentence = "";
+  aiPolished = false;
+  sentenceLocked = true;
+  $("#aiPolished").hidden = true;
+  $("#usePlainSentence").hidden = !deterministicSentence;
+  $("#restoreAiSentence").hidden = !aiPolishedSentence;
+  $("#sentenceEdit").hidden = true;
+  $("#sentence").hidden = false;
+  $("#editBtn").textContent = "Edit Sentence";
+  $("#cancelEditBtn").hidden = true;
+  if ($("#sentenceStatusBadge")) {
+    $("#sentenceStatusBadge").dataset.state = "ready";
+    $("#sentenceStatusBadge").textContent = "Sentence cleared";
+  }
+  renderSentence();
+};
+$("#copyBtn").onclick = async () => {
+  const t = editableSentenceText(); if (!t) return toast("info", "Nothing to copy", "Your sentence is empty.");
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(t);
+    } else {
+      throw new Error("Clipboard API unavailable");
+    }
+    toast("success", "Copied", "Sentence copied to clipboard.");
+  } catch (_) {
+    const fallback = document.createElement("textarea");
+    fallback.value = t;
+    fallback.setAttribute("readonly", "");
+    fallback.style.position = "fixed";
+    fallback.style.opacity = "0";
+    document.body.append(fallback);
+    fallback.select();
+    const copied = document.execCommand("copy");
+    fallback.remove();
+    if (copied) toast("success", "Copied", "Sentence copied to clipboard.");
+    else toast("error", "Copy failed", "Your browser blocked clipboard access. Select the text and copy it manually.");
+  }
+};
+$("#editBtn").onclick = () => {
+  const ta = $("#sentenceEdit"), btn = $("#editBtn");
+  if (ta.hidden) {
+    cancelSentenceWork();
+    sentenceLocked = true;
+    ta.value = sentenceText();
+    ta.hidden = false;
+    $("#sentence").hidden = true;
+    btn.textContent = "Save Edit";
+    $("#cancelEditBtn").hidden = false;
+    ta.focus();
+  } else {
+    const v = ta.value.trim();
+    if (v.length > 300 || /[\u0000-\u001f\u007f]/.test(v)) {
+      ta.setAttribute("aria-invalid", "true");
+      toast("error", "Invalid sentence", "Enter no more than 300 characters without control characters.");
+      ta.focus();
+      return;
+    }
+    SignList.manual = v;
+    displayedSentence = v;
+    sentenceLocked = true;
+    aiPolished = false;
+    ta.hidden = true;
+    $("#sentence").hidden = false;
+    btn.textContent = "Edit Sentence";
+    $("#cancelEditBtn").hidden = true;
+    $("#aiPolished").hidden = true;
+    $("#usePlainSentence").hidden = !deterministicSentence;
+    $("#restoreAiSentence").hidden = !aiPolishedSentence;
+    if ($("#sentenceStatusBadge")) {
+      $("#sentenceStatusBadge").dataset.state = v ? "manual" : "ready";
+      $("#sentenceStatusBadge").textContent = v ? "Manual edit" : "Sentence cleared";
+    }
+    renderSentence();
+  }
+};
+$("#cancelEditBtn").onclick = () => {
+  $("#sentenceEdit").hidden = true;
+  $("#sentence").hidden = false;
+  $("#sentenceEdit").removeAttribute("aria-invalid");
+  $("#editBtn").textContent = "Edit Sentence";
+  $("#cancelEditBtn").hidden = true;
+  $("#sentenceEdit").value = sentenceText();
+};
+$("#usePlainSentence").onclick = () => {
+  cancelSentenceWork();
+  sentenceLocked = false;
+  SignList.manual = plainSentence;
+  displayedSentence = plainSentence;
+  aiPolished = false;
+  $("#aiPolished").hidden = true;
+  $("#usePlainSentence").hidden = true;
+  $("#restoreAiSentence").hidden = !aiPolishedSentence;
+  if ($("#sentenceStatusBadge")) {
+    $("#sentenceStatusBadge").dataset.state = "ready";
+    $("#sentenceStatusBadge").textContent = "Deterministic sentence";
+  }
+  renderSentence();
+};
+$("#restoreAiSentence").onclick = () => {
+  if (!aiPolishedSentence) return;
+  cancelSentenceWork();
+  sentenceLocked = false;
+  SignList.manual = aiPolishedSentence;
+  displayedSentence = aiPolishedSentence;
+  aiPolished = true;
+  $("#aiPolished").hidden = false;
+  $("#usePlainSentence").hidden = !deterministicSentence;
+  $("#restoreAiSentence").hidden = true;
+  if ($("#sentenceStatusBadge")) {
+    $("#sentenceStatusBadge").dataset.state = "llm";
+    $("#sentenceStatusBadge").textContent = "AI sentence";
+  }
+  renderSentence();
+};
+$("#buildSentenceBtn").onclick = () => {
+  if (!SignList.items.length) {
+    toast("info", "No recognized words", "Recognize signs or add words before building a sentence.");
+    return;
+  }
+  SignList.manual = null;
+  sentenceLocked = false;
+  manualSentencePreserved = false;
+  rebuildSentence();
+};
+$("#polishSentenceBtn").onclick = () => {
+  const words = SignList.items
+    .filter((item) => item.source !== "demo")
+    .map((item) => item.label);
+  if (!words.length) {
+    toast("info", "Nothing to polish", "Build a sentence from recognized words first.");
+    return;
+  }
+  if (llmInFlight) return;
+  dispatchLlmRequest({
+    words,
+    language: outLang(),
+    epoch: sentenceEpoch,
+  });
+};
+function loadVoices() {
+  const sel = $("#setVoice"), vs = getBrowserVoices(); if (!vs.length) return;
+  sel.innerHTML = '<option value="">Browser default</option>'; vs.forEach((v) => sel.add(new Option(`${v.name} (${v.lang})`, v.name))); sel.value = S.voice;
+}
+async function announceSpeech(text, language = outLang(), urgent = false) {
+  const content = String(text || "").trim();
+  if (!["en", "hi", "mr"].includes(language)) {
+    toast("error", "Unsupported language", "Choose English, Hindi, or Marathi for speech.");
+    return false;
+  }
+  if (!content) {
+    toast("info", "Nothing to speak", "Your sentence is empty.");
+    return false;
+  }
+  Avatar.set("explaining");
+  try {
+    const result = await speakText(content, language, S.voice, S.rate, urgent);
+    Avatar.set("idle");
+
+    return true;
+  } catch (error) {
+    Avatar.set("idle");
+    toast("error", "Speech unavailable", error.message || "No suitable speech voice is installed.");
+    return false;
+  }
+}
+$("#speakBtn").onclick = () => announceSpeech(editableSentenceText(), outLang());
+
+// Profile dropdown
+const pBtn = $("#profileBtn"), pMenu = $("#profileMenu");
+const togMenu = (open) => { pMenu.hidden = !open; pBtn.setAttribute("aria-expanded", open); };
+pBtn.onclick = (e) => { e.stopPropagation(); togMenu(pMenu.hidden); };
+document.addEventListener("click", (e) => { if (!pMenu.contains(e.target)) togMenu(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    togMenu(false);
+    if (!$("#captionOverlay").hidden) closeCaptionOverlay();
+    if (drawer?.classList.contains("open")) closeSettings();
+  }
+  if (e.key === "Tab" && !$("#captionOverlay").hidden) {
+    e.preventDefault();
+    $("#closeCaptions").focus();
+    return;
+  }
+  if (e.key === "Tab" && drawer?.classList.contains("open")) {
+    const focusable = [...drawer.querySelectorAll("button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [href], [tabindex]:not([tabindex='-1'])")].filter((item) => !item.hidden);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+pMenu.onclick = async (e) => {
+  const act = e.target.dataset.act; if (!act) return; togMenu(false);
+  if (act === "lang") navigate("language");
+  else if (act === "disability") navigate("disability");
+  else if (act === "training") navigate("recordSigns");
+  else if (act === "profile") toast("info", profile.name, profile.isGuest ? "Guest session" : (profile.email || ""));
+  else if (act === "personal") toast("info", "Personal information", `Name: ${profile.name}. Email: ${profile.isGuest ? "—" : (profile.email || "—")}. Languages: ${(profile.preferredLanguages || []).map((c) => LANG_NAMES[c] || c).join(", ") || "—"}.`);
+  else if (act === "logout") {
+    cancelSentenceWork();
+    await saveCurrentRecognitionSession(true);
+    if (datasetCollectionActive && selectedDatasetId && datasetCollectionSessionUuid) {
+      await stopDatasetCollection(
+        selectedDatasetId,
+        datasetCollectionSessionUuid,
+      );
+      datasetCollectionActive = false;
+      datasetCollectionSessionUuid = null;
+    }
+    Camera.stop();
+    HandDetection.close();
+    clearHandTimers();
+    resetRecognitionState();
+    await logout();
+    navigate("login");
+  }
+};
+
+// Settings drawer
+const drawer = $("#drawer"), scrim = $("#scrim");
+function openSettings() { fillCameraList(); drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); scrim.hidden = false; $("#closeSettings").focus(); }
+function closeSettings() { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); scrim.hidden = true; $("#topbarSettings").focus(); }
+$("#closeSettings").onclick = closeSettings; scrim.onclick = closeSettings;
+function openCaptionOverlay() {
+  $("#captionText").textContent = editableSentenceText() || "Your sentence will appear here.";
+  $("#captionOverlay").hidden = false;
+  $("#closeCaptions").focus();
+}
+function closeCaptionOverlay() {
+  $("#captionOverlay").hidden = true;
+  $("#fullscreenCaptionBtn").focus();
+}
+$("#fullscreenCaptionBtn").onclick = openCaptionOverlay;
+$("#closeCaptions").onclick = closeCaptionOverlay;
+function applySettings() {
+  root.style.setProperty("--ts", S.text);
+  document.body.classList.toggle("hc", S.contrast);
+  document.body.classList.toggle("rm", S.motion);
+  $("#rateVal").textContent = Number(S.rate).toFixed(1) + "×";
+  $("#stOut").textContent = LANG_NAMES[outLang()]; updateRecogStatus(); renderSentence();
+  $("#speechAccessHint").textContent = S.auto_speak
+    ? "Automatic speech is on; it waits until you stop editing."
+    : "Use Speak to read the current sentence aloud. Automatic speech is off.";
+}
+const bind = (id, key, conv = (v) => v, ev = "input") => $(id).addEventListener(ev, (e) => { S[key] = conv(e.target.type === "checkbox" ? e.target.checked : e.target.value); saveS(); applySettings(); });
+bind("#setText", "text", Number, "change"); bind("#setVoice", "voice", (v) => v, "change"); bind("#setRate", "rate", Number);
+bind("#setContrast", "contrast", Boolean, "change");
+bind("#setMotion", "motion", Boolean, "change");
+bind("#setLlmUrl", "llm_url", (v) => v.trim(), "change");
+$("#setLlmEnabled").addEventListener("change", async (e) => {
+  S.llm_enabled = e.target.checked;
+  const saved = await saveS();
+  if (saved.ok) rebuildSentence();
+});
+$("#setAutoSpeak").addEventListener("change", (e) => {
+  S.auto_speak = e.target.checked;
+  void saveS();
+  applySettings();
+  if (S.auto_speak) scheduleAutoSpeak(sentenceText(), sentenceEpoch);
+  else clearTimeout(autoSpeakTimer);
+});
+$("#setQuickPhraseAppend").addEventListener("change", (e) => {
+  S.quick_phrase_append = e.target.checked;
+  void saveS();
+});
+$("#setDefault").addEventListener("change", async (e) => {
+  S.outLang = e.target.value;
+  $("#phraseLanguage").value = outLang();
+  $("#typedSpeechLanguage").value = outLang();
+  await saveS();
+  if (SignList.manual === null) rebuildSentence();
+  await refreshPhrases();
+  applySettings();
+});
+async function updateLlmStatus() {
+  $("#llmStatus").textContent = "Checking local model…";
+  const result = await getLlmStatus();
+  if (!result?.ok) {
+    $("#llmStatus").textContent = "Status unavailable";
+    return;
+  }
+  const status = result.data;
+  $("#llmStatus").textContent = !status.enabled
+    ? "Disabled — enable LM Studio for letter conversations"
+    : status.reachable && status.model_name
+      ? `Connected: ${status.model_name}`
+      : "Unavailable — start a model in local LM Studio";
+}
+$("#testLlmBtn").addEventListener("click", async () => {
+  S.llm_url = $("#setLlmUrl").value.trim();
+  const saved = await saveS();
+  if (!saved.ok) {
+    $("#llmStatus").textContent = saved.error?.message || "Use localhost or 127.0.0.1.";
+    return;
+  }
+  await updateLlmStatus();
+});
+function createPhraseButton(text, language, customId = null) {
+  const wrapper = document.createElement("span");
+  wrapper.className = customId === null ? "" : "phrase-item";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "quick-phrase";
+  button.textContent = text;
+  button.addEventListener("click", () => void selectPhrase(text, language));
+  wrapper.append(button);
+  if (customId !== null) {
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "chip-btn phrase-delete";
+    remove.textContent = "Delete";
+    remove.setAttribute("aria-label", `Delete saved phrase: ${text}`);
+    remove.addEventListener("click", async () => {
+      const result = await deletePhrase(customId);
+      if (result?.ok) {
+        $("#phraseStatus").textContent = "Phrase deleted.";
+        await refreshPhrases();
+      } else {
+        $("#phraseStatus").textContent = result?.error?.message || "Could not delete the phrase.";
+      }
+    });
+    wrapper.append(remove);
+  }
+  return wrapper;
+}
+async function refreshPhrases() {
+  const result = await getPhrases();
+  if (!result?.ok) {
+    $("#phraseStatus").textContent = result?.error?.message || "Saved phrases are unavailable.";
+    return;
+  }
+  $("#quickPhrases").replaceChildren(
+    ...result.data.defaults.map((phrase) => createPhraseButton(phrase.text, result.data.language)),
+  );
+  $("#customPhrases").replaceChildren(
+    ...result.data.custom.map((phrase) => createPhraseButton(phrase.text, phrase.language, phrase.id)),
+  );
+  $("#phraseStatus").textContent = "";
+}
+function appendPhraseToSentence(text) {
+  if (!S.quick_phrase_append) return;
+  const current = editableSentenceText();
+  const combined = [current.trim(), text].filter(Boolean).join(" ");
+  cancelSentenceWork();
+  SignList.manual = combined;
+  if (!$("#sentenceEdit").hidden) $("#sentenceEdit").value = combined;
+  displayedSentence = combined;
+  sentenceLocked = true;
+  aiPolished = false;
+  $("#aiPolished").hidden = true;
+  $("#usePlainSentence").hidden = true;
+  renderSentence();
+}
+async function selectPhrase(text, language) {
+  appendPhraseToSentence(text);
+  await announceSpeech(text, language);
+}
+$("#phraseForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const text = $("#phraseInput").value.trim();
+  const result = await addPhrase(text, $("#phraseLanguage").value);
+  if (!result?.ok) {
+    $("#phraseStatus").textContent = result?.error?.message || "Could not save this phrase.";
+    return;
+  }
+  $("#phraseInput").value = "";
+  $("#phraseStatus").textContent = "Phrase saved.";
+  await refreshPhrases();
+});
+$("#typedSpeechForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  void announceSpeech(
+    $("#typedSpeechText").value.trim(),
+    $("#typedSpeechLanguage").value,
+  );
+});
+let emergencyTimer = null;
+$("#emergencyBtn").addEventListener("click", () => {
+  const emergencyText = $("#quickPhrases button")?.textContent || "I need help";
+  appendPhraseToSentence(emergencyText);
+  document.body.classList.add("emergency-flash");
+  clearTimeout(emergencyTimer);
+  emergencyTimer = setTimeout(() => document.body.classList.remove("emergency-flash"), 1500);
+  void announceSpeech(emergencyText, outLang(), true);
+});
+$("#camSelect").addEventListener("change", async event => {
+  const selectedId = event.target.value;
+  S.cam = selectedId;
+  await saveS();
+  if (Camera.stream) await startCamera(selectedId);
+});
+
+
+
+async function refreshDatasetWorkspace() {
+  const result = await listDatasets();
+  if (!result?.ok) {
+    $("#datasetStatus").textContent = result?.error?.message || "Dataset unavailable";
+    return;
+  }
+  const datasets = result.data.datasets || [];
+  const select = $("#datasetSelect");
+  select.replaceChildren(new Option("Select dataset", ""));
+  datasets.forEach((dataset) => {
+    select.add(new Option(`${dataset.name} (v${dataset.version})`, String(dataset.id)));
+  });
+  if (selectedDatasetId && datasets.some((dataset) => dataset.id === selectedDatasetId)) {
+    select.value = String(selectedDatasetId);
+  } else {
+    selectedDatasetId = null;
+  }
+  if (selectedDatasetId) {
+    await refreshDatasetCategories();
+    await refreshDatasetReview();
+    await refreshDatasetQuality();
+  }
+}
+
+async function refreshDatasetCategories() {
+  if (!selectedDatasetId) {
+    $("#datasetCategorySelect").replaceChildren(new Option("Select category", ""));
+    $("#exportDatasetBtn").disabled = true;
+    return;
+  }
+  const result = await listDatasetCategories(selectedDatasetId);
+  if (!result?.ok) return;
+  const categories = result.data.categories || [];
+  const select = $("#datasetCategorySelect");
+  select.replaceChildren(new Option("Select category", ""));
+  categories
+    .filter((category) => category.status === "active")
+    .forEach((category) => {
+      select.add(new Option(`${category.identifier} — ${category.label}`, String(category.id)));
+    });
+  if (
+    selectedDatasetCategoryId
+    && categories.some((category) => category.id === selectedDatasetCategoryId)
+  ) {
+    select.value = String(selectedDatasetCategoryId);
+  } else {
+    selectedDatasetCategoryId = null;
+  }
+  $("#exportDatasetBtn").disabled = categories.length === 0;
+}
+
+async function refreshDatasetReview() {
+  if (!selectedDatasetId) {
+    $("#datasetReviewQueue").replaceChildren();
+    const empty = document.createElement("li");
+    empty.className = "empty";
+    empty.textContent = "No pending samples.";
+    $("#datasetReviewQueue").append(empty);
+    return;
+  }
+  const result = await listDatasetSamples(selectedDatasetId, "pending", 200);
+  const queue = $("#datasetReviewQueue");
+  queue.replaceChildren();
+  if (!result?.ok || !result.data.samples.length) {
+    const empty = document.createElement("li");
+    empty.className = "empty";
+    empty.textContent = "No pending samples.";
+    queue.append(empty);
+    return;
+  }
+  result.data.samples.forEach((sample) => {
+    const li = document.createElement("li");
+    li.dataset.sampleId = String(sample.id);
+    const title = document.createElement("strong");
+    title.textContent = `${sample.category_label || "Unassigned"} · ${sample.handedness}`;
+    const meta = document.createElement("small");
+    meta.textContent = `${sample.is_duplicate ? "Duplicate warning · " : ""}${sample.collected_at}`;
+    const actions = document.createElement("div");
+    actions.className = "dataset-review-actions";
+    const approve = document.createElement("button");
+    approve.type = "button";
+    approve.className = "chip-btn";
+    approve.textContent = "Approve";
+    approve.onclick = () => void reviewDatasetSampleAction(sample.id, "approved", sample.category_id);
+    const reject = document.createElement("button");
+    reject.type = "button";
+    reject.className = "chip-btn";
+    reject.textContent = "Reject";
+    reject.onclick = () => void reviewDatasetSampleAction(sample.id, "rejected", sample.category_id);
+    actions.append(approve, reject);
+    li.append(title, meta, actions);
+    queue.append(li);
+  });
+}
+
+async function reviewDatasetSampleAction(sampleId, action, categoryId) {
+  const note = action === "rejected"
+    ? "Rejected from dataset review queue"
+    : "Approved for dataset export";
+  const result = await reviewDatasetSample(sampleId, action, categoryId, note);
+  if (!result?.ok) {
+    toast("error", "Review failed", result?.error?.message || "The sample could not be reviewed.");
+    return;
+  }
+  await refreshDatasetReview();
+  await refreshDatasetQuality();
+}
+
+async function refreshModelVersions() {
+  const result = await listModelVersions();
+  const select = $("#modelVersionSelect");
+  select.replaceChildren(new Option("No model versions", ""));
+  if (!result?.ok) {
+    $("#modelActivationStatus").textContent =
+      result?.error?.message || "Model registry unavailable.";
+    return;
+  }
+  (result.data.models || []).forEach((model) => {
+    select.add(new Option(
+      `${model.version}${model.active ? " — active" : ""}`,
+      String(model.id),
+    ));
+  });
+  $("#activateModelBtn").disabled = !(result.data.models || []).length;
+  $("#viewModelMetricsBtn").disabled = !(result.data.models || []).length;
+}
+
+$("#activateModelBtn").addEventListener("click", async () => {
+  const modelVersionId = Number($("#modelVersionSelect").value);
+  if (!modelVersionId) return;
+  const result = await setActiveModel(modelVersionId);
+  if (!result?.ok) {
+    $("#modelActivationStatus").textContent =
+      result?.error?.message || "Could not activate model.";
+    return;
+  }
+  $("#modelActivationStatus").textContent = "Model activated.";
+  await refreshModelVersions();
+});
+
+$("#viewModelMetricsBtn").addEventListener("click", async () => {
+  const modelVersionId = Number($("#modelVersionSelect").value);
+  if (!modelVersionId) return;
+  const result = await getModelMetrics(modelVersionId);
+  if (!result?.ok) {
+    $("#modelMetrics").textContent =
+      result?.error?.message || "Metrics unavailable.";
+    return;
+  }
+  const metrics = result.data.metrics || {};
+  const accuracy = typeof metrics.accuracy === "number"
+    ? `${(metrics.accuracy * 100).toFixed(1)}%`
+    : "Not measured";
+  const macroF1 = typeof metrics.macro_f1 === "number"
+    ? metrics.macro_f1.toFixed(3)
+    : "Not measured";
+  $("#modelMetrics").textContent =
+    `Accuracy ${accuracy} · Macro-F1 ${macroF1} · Test samples ${metrics.test_sample_count ?? "—"}`;
+});
+
+async function refreshDatasetQuality() {
+  if (!selectedDatasetId) return;
+  const result = await getDatasetQuality(selectedDatasetId);
+  if (!result?.ok) return;
+  const quality = result.data;
+  $("#datasetQuality").replaceChildren(
+    document.createTextNode(
+      `Total ${quality.totalSamples} · Valid ${quality.validSamples} · Approved ${quality.approvedSamples} · Rejected ${quality.rejectedSamples}`
+    ),
+  );
+  const detail = document.createElement("div");
+  detail.textContent =
+    `Pending ${quality.pendingReview} · Duplicate warnings ${quality.duplicateWarnings} · Invalid ${quality.invalidSamples} · Missing categories ${quality.missingCategoryAssignments}`;
+  $("#datasetQuality").append(detail);
+  $("#datasetStatus").textContent =
+    quality.approvedSamples > 0
+      ? `${quality.approvedSamples} approved samples`
+      : "Dataset ready";
+}
+
+$("#datasetSelect").addEventListener("change", async (event) => {
+  selectedDatasetId = event.target.value ? Number(event.target.value) : null;
+  selectedDatasetCategoryId = null;
+  await refreshDatasetCategories();
+  await refreshDatasetReview();
+  await refreshDatasetQuality();
+  $("#datasetCollectionStatus").textContent = selectedDatasetId
+    ? "Select a category."
+    : "Select a dataset.";
+});
+
+$("#datasetCategorySelect").addEventListener("change", (event) => {
+  selectedDatasetCategoryId = event.target.value ? Number(event.target.value) : null;
+  $("#startDatasetCollectionBtn").disabled = !selectedDatasetCategoryId;
+  $("#datasetCollectionStatus").textContent = selectedDatasetCategoryId ? "Ready to collect." : "Select a category.";
+});
+
+$("#createDatasetBtn").addEventListener("click", async () => {
+  const identifier = $("#datasetIdentifier").value.trim();
+  const name = $("#datasetName").value.trim();
+  const result = await createDataset(identifier, name);
+  if (!result?.ok) {
+    toast("error", "Dataset not created", result?.error?.message || "Could not create dataset.");
+    return;
+  }
+  selectedDatasetId = result.data.id;
+  $("#datasetName").value = "";
+  $("#datasetIdentifier").value = "";
+  await refreshDatasetWorkspace();
+  toast("success", "Dataset created", name);
+});
+
+$("#createCategoryBtn").addEventListener("click", async () => {
+  if (!selectedDatasetId) {
+    toast("info", "Dataset required", "Select or create a dataset first.");
+    return;
+  }
+  const identifier = $("#datasetCategoryIdentifier").value.trim();
+  const label = $("#datasetCategoryLabel").value;
+  const result = await createDatasetCategory(selectedDatasetId, identifier, label);
+  if (!result?.ok) {
+    toast("error", "Category not created", result?.error?.message || "Could not create category.");
+    return;
+  }
+  $("#datasetCategoryIdentifier").value = "";
+  await refreshDatasetCategories();
+  toast("success", "Category created", label);
+});
+
+$("#startDatasetCollectionBtn").addEventListener("click", async () => {
+  if (!selectedDatasetId || !selectedDatasetCategoryId || datasetCollectionActive) return;
+  if (!Camera.stream) await startCamera();
+  if (!Camera.stream) return;
+  $("#startDatasetCollectionBtn").disabled = true;
+  const result = await startDatasetCollection(selectedDatasetId, selectedDatasetCategoryId);
+  if (!result?.ok) {
+    $("#datasetCollectionStatus").textContent = result?.error?.message || "Collection could not start.";
+    $("#startDatasetCollectionBtn").disabled = false;
+    return;
+  }
+  datasetCollectionSessionUuid = result.data.sessionUuid;
+  datasetCollectionActive = true;
+  lastCollectionSampleAt = 0;
+  $("#datasetSelect").disabled = true;
+  $("#datasetCategorySelect").disabled = true;
+  $("#stopDatasetCollectionBtn").disabled = false;
+  $("#datasetCollectionStatus").textContent = "Collecting hand landmarks.";
+  await HandDetection.start();
+  if (!HandDetection.active) {
+    $("#stopDatasetCollectionBtn").click();
+  }
+});
+
+$("#stopDatasetCollectionBtn").addEventListener("click", async () => {
+  if (!datasetCollectionActive || !selectedDatasetId || !datasetCollectionSessionUuid) return;
+  const result = await stopDatasetCollection(
+    selectedDatasetId,
+    datasetCollectionSessionUuid,
+  );
+  datasetCollectionActive = false;
+  datasetCollectionSessionUuid = null;
+  $("#datasetSelect").disabled = false;
+  $("#datasetCategorySelect").disabled = false;
+  if (recordMode) HandDetection.stop();
+  $("#startDatasetCollectionBtn").disabled =
+    !selectedDatasetId || !selectedDatasetCategoryId;
+  $("#stopDatasetCollectionBtn").disabled = true;
+  $("#datasetCollectionStatus").textContent = result?.ok
+    ? "Collection stopped."
+    : result?.error?.message || "Collection could not be stopped.";
+  await refreshDatasetReview();
+  await refreshDatasetQuality();
+});
+
+$("#exportDatasetBtn").addEventListener("click", async () => {
+  if (!selectedDatasetId) return;
+  const train = Number($("#trainRatio").value);
+  const validation = Number($("#validationRatio").value);
+  const test = Number($("#testRatio").value);
+  const seed = Number($("#exportSeed").value);
+  const result = await exportDataset(
+    selectedDatasetId,
+    train,
+    validation,
+    test,
+    seed,
+  );
+  if (!result?.ok) {
+    $("#datasetExportStatus").textContent =
+      result?.error?.message || "Export failed.";
+    return;
+  }
+  $("#datasetExportStatus").textContent =
+    `Export created: ${result.data.outputDir}`;
+  await refreshDatasetWorkspace();
+});
+
+// Start-up
+(async function init() {
+  const loaded = await initProfile();
+  if (!loaded) return;
+  recordMode = new URLSearchParams(location.search).get("record") === "1";
+  if (recordMode && (profile.role !== "admin" || profile.isGuest)) {
+    toast("error", "Access restricted", "Record mode is available to admins only.");
+    setTimeout(() => navigate("dashboard"), 900);
+    return;
+  }
+  const langs = Array.isArray(profile.preferredLanguages) && profile.preferredLanguages.length ? profile.preferredLanguages : ["en"];
+  if (!S.outLang) S.outLang = profile.defaultLanguage || langs[0] || "en";
+  $("#profileInitial").textContent = (profile.name || "U").trim().charAt(0).toUpperCase();
+  $("#profileLabel").textContent = profile.isGuest ? "Guest" : (profile.name || "Profile");
+  $("#menuName").textContent = profile.isGuest ? "Guest" : profile.name;
+  $("#menuEmail").textContent = profile.isGuest ? "" : (profile.email || "");
+  $("#menuEmail").hidden = profile.isGuest;
+  $("#recordModeLink").hidden = profile.role !== "admin" || profile.isGuest;
+  const accessibility = profile.accessibilityFlags || {};
+  $("#speechAccessHint").hidden = !accessibility.auto_speak_offered;
+  const preferenceResult = await getPlatformPreferences();
+  if (preferenceResult?.ok) {
+    platformPreferences = preferenceResult.data;
+    if (platformPreferences.large_text) root.classList.add("large-captions");
+    if (platformPreferences.high_contrast) document.body.classList.add("hc");
+    if (platformPreferences.reduced_motion) {
+      document.body.classList.add("rm");
+    }
+  }
+  if (recordMode) {
+    document.body.classList.add("record-workspace");
+    $("#recognitionCard").hidden = true;
+    $("#sentenceCard").hidden = true;
+    $("#recordPanel").hidden = false;
+    document.title = "Record ISL Samples | MindMatrix SignBridge";
+    void refreshDatasetWorkspace();
+    void refreshModelVersions();
+  }
+  $("#setSelected").textContent = langs.map((c) => LANG_NAMES[c] || c).join(", ");
+  $("#setDefault").value = outLang(); $("#setText").value = String(S.text); $("#setRate").value = S.rate;
+  $("#setContrast").checked = S.contrast;
+  $("#setMotion").checked = S.motion;
+  $("#setLlmEnabled").checked = S.llm_enabled; $("#setLlmUrl").value = S.llm_url;
+  $("#setAutoSpeak").checked = S.auto_speak; $("#setQuickPhraseAppend").checked = S.quick_phrase_append;
+  $("#phraseLanguage").value = outLang(); $("#typedSpeechLanguage").value = outLang();
+  $("#autoSpeakSetting").hidden = !accessibility.auto_speak_offered;
+  loadVoices(); if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = loadVoices;
+  applySettings();
+  if (!recordMode) {
+    void refreshPhrases();
+    void updateLlmStatus();
+  }
+  window.addEventListener("pagehide", () => {
+    void saveCurrentRecognitionSession();
+    if (datasetCollectionActive && selectedDatasetId && datasetCollectionSessionUuid) {
+      void stopDatasetCollection(
+        selectedDatasetId,
+        datasetCollectionSessionUuid,
+      );
+      datasetCollectionActive = false;
+      datasetCollectionSessionUuid = null;
+    }
+    Camera.stop();
+    HandDetection.close();
+  });
+  window.addEventListener("mindmatrix-camera-ended", () => {
+    if (letterConversationActive) {
+      void endLetterConversation();
+      toast("error", "Camera disconnected", "The conversation is ending with the letters accepted so far.");
+      return;
+    }
+    Camera.stop();
+    HandDetection.close();
+    clearHandTimers();
+    resetRecognitionState();
+    setCamState("off");
+    Camera.stop();
+    retryKind = "camera";
+    $("#retryBtn").hidden = false;
+    toast("error", "Camera disconnected", "Reconnect the camera and start it again.");
+  });
+})();
+
+</script>
+</body>
+</html>

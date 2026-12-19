@@ -1,0 +1,90 @@
+{
+  "labels": {
+    "Hello": {
+      "en": {"text": "Hello", "review": false},
+      "hi": {"text": "नमस्ते", "review": true},
+      "mr": {"text": "नमस्कार", "review": true}
+    },
+    "Thank you": {
+      "en": {"text": "Thank you", "review": false},
+      "hi": {"text": "धन्यवाद", "review": true},
+      "mr": {"text": "धन्यवाद", "review": true}
+    },
+    "Yes": {
+      "en": {"text": "Yes", "review": false},
+      "hi": {"text": "हाँ", "review": true},
+      "mr": {"text": "होय", "review": true}
+    },
+    "No": {
+      "en": {"text": "No", "review": false},
+      "hi": {"text": "नहीं", "review": true},
+      "mr": {"text": "नाही", "review": true}
+    },
+    "Help": {
+      "en": {"text": "Help", "review": false},
+      "hi": {"text": "मदद", "review": true},
+      "mr": {"text": "मदत", "review": true}
+    },
+    "Water": {
+      "en": {"text": "Water", "review": false},
+      "hi": {"text": "पानी", "review": true},
+      "mr": {"text": "पाणी", "review": true}
+    },
+    "Food": {
+      "en": {"text": "Food", "review": false},
+      "hi": {"text": "खाना", "review": true},
+      "mr": {"text": "अन्न", "review": true}
+    },
+    "Please": {
+      "en": {"text": "Please", "review": false},
+      "hi": {"text": "कृपया", "review": true},
+      "mr": {"text": "कृपया", "review": true}
+    },
+    "Sorry": {
+      "en": {"text": "Sorry", "review": false},
+      "hi": {"text": "माफ़ कीजिए", "review": true},
+      "mr": {"text": "माफ करा", "review": true}
+    },
+    "Good": {
+      "en": {"text": "Good", "review": false},
+      "hi": {"text": "अच्छा", "review": true},
+      "mr": {"text": "चांगले", "review": true}
+    }
+  },
+  "rules": [
+    {
+      "words": ["Help"],
+      "outputs": {
+        "en": {"text": "I need help.", "review": false},
+        "hi": {"text": "मुझे मदद चाहिए।", "review": true},
+        "mr": {"text": "मला मदत हवी आहे.", "review": true}
+      }
+    }
+  ],
+  "quick_phrases": {
+    "en": [
+      {"text": "I need help", "review": false},
+      {"text": "Thank you", "review": false},
+      {"text": "Yes", "review": false},
+      {"text": "No", "review": false},
+      {"text": "Please", "review": false},
+      {"text": "Wait a moment", "review": false}
+    ],
+    "hi": [
+      {"text": "मुझे मदद चाहिए", "review": true},
+      {"text": "धन्यवाद", "review": true},
+      {"text": "हाँ", "review": true},
+      {"text": "नहीं", "review": true},
+      {"text": "कृपया", "review": true},
+      {"text": "एक क्षण रुकिए", "review": true}
+    ],
+    "mr": [
+      {"text": "मला मदत हवी आहे", "review": true},
+      {"text": "धन्यवाद", "review": true},
+      {"text": "होय", "review": true},
+      {"text": "नाही", "review": true},
+      {"text": "कृपया", "review": true},
+      {"text": "एक क्षण थांबा", "review": true}
+    ]
+  }
+}

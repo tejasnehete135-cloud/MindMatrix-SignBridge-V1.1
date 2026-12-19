@@ -1,0 +1,6 @@
+server {
+    listen ${WEB_CONTAINER_PORT};
+    location / {
+        proxy_pass http://api:${API_PORT};
+    }
+}

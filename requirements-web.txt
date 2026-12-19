@@ -1,0 +1,9 @@
+fastapi==0.115.12
+httpx==0.28.1
+psycopg[binary,pool]==3.2.6
+psycopg-pool==3.2.6
+pydantic==2.10.6
+uvicorn==0.34.0
+argon2-cffi==25.1.0
+numpy==2.4.6
+onnxruntime==1.32.0

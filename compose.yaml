@@ -1,0 +1,56 @@
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8000}:${WEB_CONTAINER_PORT:-8000}"
+    environment:
+      API_PORT: ${API_PORT:-8000}
+      WEB_CONTAINER_PORT: ${WEB_CONTAINER_PORT:-8000}
+    volumes:
+      - ./deploy/web.conf.template:/etc/nginx/templates/default.conf.template:ro
+    depends_on:
+      api:
+        condition: service_healthy
+  api:
+    build: .
+    environment:
+      API_HOST: ${API_HOST:-0.0.0.0}
+      API_PORT: ${API_PORT:-8000}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8000}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8000}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      DATABASE_URL: ${COMPOSE_DATABASE_URL:-postgresql://signbridge:signbridge@database:5432/signbridge}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://localhost:1234}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      SIGNBRIDGE_DATA_DIR: /app/data
+    volumes:
+      - signbridge-files:/app/data
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          python -c "import os,urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:'+os.environ['API_PORT']+'/api/health',timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: signbridge
+      POSTGRES_USER: signbridge
+      POSTGRES_PASSWORD: signbridge
+    volumes:
+      - signbridge-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U signbridge -d signbridge"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  signbridge-db:
+  signbridge-files:

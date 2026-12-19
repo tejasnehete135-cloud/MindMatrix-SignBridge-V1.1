@@ -1,0 +1,358 @@
+body.record-workspace .grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.95fr);
+  align-items: start;
+}
+
+body.record-workspace .side::before {
+  display: none;
+}
+
+body.record-workspace #recordPanel {
+  border-color: rgba(185, 164, 255, 0.3);
+  background:
+    linear-gradient(145deg, rgba(37, 39, 71, 0.92), rgba(28, 29, 56, 0.88)),
+    var(--card-bg);
+}
+
+body.record-workspace #recordPanel .card-head {
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(185, 164, 255, 0.16);
+}
+
+.record-heading {
+  display: grid;
+  gap: 5px;
+}
+
+.record-kicker {
+  color: #b9a4ff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.record-kicker span {
+  padding: 0 4px;
+  color: #e849c7;
+}
+
+.record-access {
+  flex: none;
+  padding: 7px 11px;
+  border: 1px solid rgba(185, 164, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(121, 85, 255, 0.12);
+  color: #d3c7ff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+body.record-workspace #recordPanel .drawer-body {
+  display: grid;
+  gap: 18px;
+  padding: 18px 0 0;
+}
+
+.record-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.record-field {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+}
+
+.record-field label {
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.record-field input,
+.record-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+.record-batch {
+  display: grid;
+  gap: 9px;
+  padding: 14px 16px;
+  border: 1px solid rgba(185, 164, 255, 0.2);
+  border-radius: 16px;
+  background:
+    linear-gradient(110deg, rgba(22, 139, 255, 0.09), rgba(121, 85, 255, 0.12) 60%, rgba(232, 73, 199, 0.08)),
+    rgba(17, 18, 37, 0.32);
+}
+
+.record-batch > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.record-batch > div span {
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.record-batch strong {
+  color: #ffffff;
+  font: 750 1.2rem var(--font-head);
+}
+
+.record-batch p {
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+body.record-workspace #recordPanel .actions {
+  gap: 9px;
+}
+
+body.record-workspace #recordPanel .actions .btn-primary {
+  flex: 1 1 150px;
+}
+
+body.record-workspace #recordPanel .actions .btn-back {
+  flex: 1 1 130px;
+}
+
+.record-coverage {
+  display: grid;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(185, 164, 255, 0.16);
+}
+
+.record-coverage h3 {
+  color: var(--text);
+  font: 700 0.95rem var(--font-head);
+}
+
+.record-coverage .sub {
+  margin-top: 4px;
+}
+
+#recordCoverage {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+#recordCoverage li {
+  padding: 10px 12px;
+  border: 1px solid rgba(185, 164, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(121, 85, 255, 0.08);
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+#recordWarning:not(:empty) {
+  padding: 10px 12px;
+  border: 1px solid rgba(232, 73, 199, 0.3);
+  border-radius: 12px;
+  background: rgba(232, 73, 199, 0.08);
+  color: #ffd2f4;
+}
+
+ .dataset-workspace {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid rgba(185, 164, 255, 0.20);
+  border-radius: 16px;
+  background: rgba(17, 18, 37, 0.32);
+}
+
+.dataset-workspace-head,
+.dataset-actions,
+.dataset-review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dataset-workspace h3,
+.dataset-workspace h4 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-head);
+}
+
+.dataset-controls,
+.dataset-export {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+
+.dataset-controls label {
+  grid-column: 1 / -1;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.dataset-controls input,
+.dataset-controls select,
+.dataset-export input {
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+.dataset-actions {
+  justify-content: flex-start;
+}
+
+.dataset-actions strong {
+  color: var(--text);
+}
+
+.dataset-actions p,
+.dataset-export p {
+  width: 100%;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+}
+
+.dataset-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dataset-review-grid section {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(185, 164, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(121, 85, 255, 0.06);
+}
+
+#datasetReviewQueue {
+  max-height: 220px;
+  display: grid;
+  gap: 7px;
+  overflow: auto;
+  list-style: none;
+  margin-top: 8px;
+}
+
+#datasetReviewQueue li {
+  display: grid;
+  gap: 6px;
+  padding: 9px;
+  border: 1px solid rgba(185, 164, 255, 0.16);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 0.72rem;
+}
+
+#datasetReviewQueue li.empty {
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.dataset-review-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.dataset-quality {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+  color: var(--text-dim);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.dataset-export {
+  grid-template-columns: repeat(4, minmax(100px, 1fr));
+}
+
+.dataset-export strong,
+.dataset-export p {
+  grid-column: 1 / -1;
+}
+
+.dataset-models {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 8px;
+  align-items: end;
+  padding: 12px;
+  border: 1px solid rgba(185, 164, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(121, 85, 255, 0.06);
+}
+
+.dataset-models strong,
+.dataset-models p,
+.dataset-models .dataset-quality {
+  grid-column: 1 / -1;
+}
+
+.dataset-models select {
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+@media (max-width: 1000px) {
+  body.record-workspace .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dataset-controls,
+  .dataset-export,
+  .dataset-review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .record-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .record-access {
+    padding: 6px 9px;
+    font-size: 0.66rem;
+  }
+
+  body.record-workspace #recordPanel .actions .btn-primary,
+  body.record-workspace #recordPanel .actions .btn-back {
+    flex-basis: 100%;
+  }
+}
